@@ -1,0 +1,58 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js, Next.js and build artifacts
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables, secrets and local credentials
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+credentials.local.*
+secrets.json
+secrets/
+.netrc
+.npmrc
+.git-credentials
+.aws/
+.ssh/
+
+# Local Supabase and Vercel state
+supabase/.temp/
+supabase/.branches/
+.vercel/
+
+# Logs and temporary files
+*.log
+*.log.*
+logs/
+*.tmp
+*.swp
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
