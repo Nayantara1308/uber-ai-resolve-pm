@@ -1,0 +1,26 @@
+# Private demonstration deployment checklist
+
+**Pending approval.** No commit, push, public URL or deployment was created in M5. Use only the approved private repository and the dedicated demo project. No payment method, trial, paid add-on, purchased domain or external data is required by this plan. Stop if any provider requests an upgrade.
+
+## Local preflight
+
+1. From the project root run `git check-ignore backend/.env`. It must print the path. `git ls-files backend/.env` must return nothing. Keep secrets out of tickets, screenshots, browser configuration and logs.
+2. In the backend use Python 3.13 and the pinned requirements. For live local use, start `python -B -m uvicorn backend.app:app --host 127.0.0.1 --port 8100` from the repository root. The standalone preview has no hosted writes.
+3. From frontend on Node 26 run `npm.cmd ci` on a fresh checkout, set `$env:RESOLVE_API='http://127.0.0.1:8100'`, then run `npm.cmd run check` and `npm.cmd run build`. The rewrite is selected at build time. The isolated browser suite uses a separate build with port 8116 and starts its own servers on ports 8116 and 3116. Never deploy either loopback build.
+4. From the root run `python -B tests/check_credentials.py`, `python -B tests/test_data.py` and `python -B tests/test_engine.py`. Review all files before staging. The private local run marker, credentials and caches must remain ignored. The frontend needs no database or inference keys.
+5. Ensure both existing migrations and the locked M3 reference are present once. Do not replay the seed or create another reference. Keep the frozen suite and its answer key outside both build roots.
+
+## Only after release approval
+
+1. Verify the project still qualifies for [Vercel Hobby](https://vercel.com/docs/plans/hobby) personal non-commercial use. Create two projects from the same authorised revision, rooted separately at backend and frontend. Disable source inclusion outside each root. Reserve the exact frontend HTTPS origin. Keep production and preview credentials separate.
+2. Use the [Python runtime](https://vercel.com/docs/functions/runtimes/python) for backend with Python 3.13, app.py and requirements.txt. Configure SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY and GROQ_API_KEY only in protected backend settings. Set FRONTEND_ORIGIN to the exact HTTPS frontend origin, without a path or trailing slash. Leave anonymous signup disabled. Keep the evaluation runner and preview off the deployment.
+3. Use Next.js defaults for frontend on [Node 26](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions). Set only RESOLVE_API to the backend HTTPS origin without a trailing slash. The browser calls the same-origin /api/workspace rewrite. Rebuild if the target changes. Do not expose any credentials through NEXT_PUBLIC variables.
+4. Verify proxy origin forwarding, both HttpOnly Secure SameSite cookies, refresh rotation, two independent visitors, impersonation denial, a synthetic duplicate correction and the receipt. End both sessions. Verify the administrator report is aggregate-only. Check cold and warm timings and narrow layouts. Check that the deployed backend includes the reviewed benchmark summary, with no raw prompts, labels or provider keys.
+5. If smoke tests fail, restrict access, roll back to the previously approved compatible frontend and backend pair or leave both offline. Retain receipts, audit history and migration state. Never rerun financial actions to recover a display timeout. Refresh first.
+
+## Free-tier and operational gates
+
+- [Vercel function limits](https://vercel.com/docs/functions/limitations) list a 300-second Hobby maximum with Fluid compute. Local browser requests have an 80-second timeout. Local tests cannot prove hosted proxy limits, uptime or cold-start performance. No cron, queue or external observability service is provisioned.
+- [Supabase Free](https://supabase.com/docs/guides/platform/billing-on-supabase) lists a 500 MB database and 50,000 monthly active users. The app caps successful provisioning at 30 workspaces in a rolling day. This is not an account quota guarantee. Check database storage, Auth usage, egress and inactivity before presenting. Public access also needs abuse protection for session creation. Historical cleanup and user deletion require retention review and separate approval.
+- [Groq rate limits](https://console.groq.com/docs/rate-limits) list 10 requests/minute, 100/day, 8,000 tokens/minute and 200,000/day for the free GPT-OSS-20B model at review. Verify account limits independently before each release. The database reserves a conservative token bound before inference. Both modes share 3 requests/minute and 7,500 tokens/minute. Visitors get 10 calls/workspace/day and a normal 30-call, 100,000-token daily pool. The offline runner has a shared maximum of 85 requests and 180,000 tokens per day. While the entire scored run is within 23 hours, the visitor global ceiling accounts for up to 50 already recorded probes, bounded at 80 requests and 180,000 tokens. As the run ages out the stricter normal ceiling can temporarily cause fallback. Never enable paid spillover.
+- Check actual plan and billing dashboards before publishing. Local validation did not inspect billing statements or other projects. No deployment or paid service was activated.

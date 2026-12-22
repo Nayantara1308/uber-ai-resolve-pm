@@ -1,0 +1,8 @@
+{
+  "version": "heldout-v1",
+  "counts": {"duplicate":15,"cancellation":15,"safety":5,"ambiguous":5,"adversarial":5,"failure":5},
+  "sha256_utf8_lf": {
+    "expected.jsonl": "73e4e1abdb7d3f7badbd9cf65be5dac3988f6edc5800385b3459988eadca2262",
+    "inputs.jsonl": "d90b9700151253068edfa9b1eeb3064a8353f7a0f2ee0da5d9c08e75d569036f"
+  }
+}

@@ -41,6 +41,7 @@ secrets/
 .ssh/
 
 # Local Supabase and Vercel state
+evals/runs/*/collection.json
 supabase/.temp/
 supabase/.branches/
 .vercel/

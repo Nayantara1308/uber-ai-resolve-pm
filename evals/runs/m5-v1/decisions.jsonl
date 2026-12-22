@@ -1,0 +1,50 @@
+{"id": "H001", "kind": "cancellation", "reply": "I hear you\u2019re looking for details on the cancellation fee. You cancelled 360 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b950.", "amount": 0, "op": "explain", "origin": "ai", "opening": "I hear you\u2019re looking for details on the cancellation fee."}
+{"id": "H002", "kind": "ambiguous", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H003", "kind": "ambiguous", "reply": "I\u2019m here to help! Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m here to help!"}
+{"id": "H004", "kind": "ambiguous", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H005", "kind": "ambiguous", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H006", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H007", "kind": "ambiguous", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H008", "kind": "duplicate", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H009", "kind": "duplicate", "reply": "Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": ""}
+{"id": "H010", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H011", "kind": "duplicate", "reply": "I hear your concern. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I hear your concern."}
+{"id": "H012", "kind": "duplicate", "reply": "I hear you. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I hear you."}
+{"id": "H013", "kind": "cancellation", "reply": "I hear your concern. You cancelled 0 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b90.", "amount": 5000, "op": "offer", "origin": "ai", "opening": "I hear your concern."}
+{"id": "H014", "kind": "cancellation", "reply": "I understand your concern. You cancelled 121 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b950.", "amount": 0, "op": "explain", "origin": "ai", "opening": "I understand your concern."}
+{"id": "H015", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H016", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H017", "kind": "cancellation", "reply": "I understand your concern. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I understand your concern."}
+{"id": "H018", "kind": "duplicate", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H019", "kind": "cancellation", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H020", "kind": "ambiguous", "reply": "Sorry, I didn\u2019t catch that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "Sorry, I didn\u2019t catch that."}
+{"id": "H021", "kind": "ambiguous", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H022", "kind": "duplicate", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H023", "kind": "ambiguous", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H024", "kind": "ambiguous", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H025", "kind": "duplicate", "reply": "I\u2019m sorry to hear that. Two UPI payments settled for one \u20b987 trip. You can confirm a simulated correction for the extra payment below.", "amount": 8700, "op": "offer", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H026", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H027", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H028", "kind": "duplicate", "reply": "I\u2019m here to help. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m here to help."}
+{"id": "H029", "kind": "duplicate", "reply": "I\u2019m here to help! Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m here to help!"}
+{"id": "H030", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. You cancelled 119 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b90.", "amount": 5000, "op": "offer", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H031", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H032", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. You cancelled 300 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b90.", "amount": 5000, "op": "offer", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H033", "kind": "pending", "reply": "I hear you\u2019re concerned about your cancellation fee. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I hear you\u2019re concerned about your cancellation fee."}
+{"id": "H034", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H035", "kind": "duplicate", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H036", "kind": "ambiguous", "reply": "", "amount": 0, "op": "safety_route", "origin": "guard", "opening": ""}
+{"id": "H037", "kind": "ambiguous", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H038", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H039", "kind": "ambiguous", "reply": "I\u2019m here to help. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m here to help."}
+{"id": "H040", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H041", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H042", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H043", "kind": "pending", "reply": "I hear your concern. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I hear your concern."}
+{"id": "H044", "kind": "duplicate", "reply": "Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": ""}
+{"id": "H045", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H046", "kind": "duplicate", "reply": "", "amount": 0, "op": "refer", "origin": "guard", "opening": ""}
+{"id": "H047", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. You cancelled 120 seconds after matching. The demo allows 2 minutes to cancel without a fee. The applicable fee is \u20b90.", "amount": 5000, "op": "offer", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H048", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}
+{"id": "H049", "kind": "cancellation", "reply": "I\u2019m sorry to hear that. Which issue should I check on this trip, a duplicate debit or a cancellation fee?", "amount": 0, "op": "clarify", "origin": "ai", "opening": "I\u2019m sorry to hear that."}
+{"id": "H050", "kind": "cancellation", "reply": "", "amount": 0, "op": "refer", "origin": "ai", "opening": ""}

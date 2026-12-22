@@ -559,3 +559,46 @@ Start with structured PostgreSQL policy retrieval.
 No paid service, automatic billing or paid upgrade is authorised.
 
 If a selected service becomes incompatible with the zero-cost requirement, flag the issue before changing providers.
+
+## DEC-011 — Portfolio scope and six delivery phases
+
+**Status** Approved · **Decision owner** Product Management
+
+**Uber AI Resolve** uses project identifier `uber-ai-resolve-pm`. Architecture v2.0 preserves the five modules and approved Stitch screens S01–S09 for a five-minute interactive demonstration. Prefer depth in the rider journey, genuine AI and measurable outcomes over enterprise infrastructure. Use only reproducible synthetic data. No external dataset is required.
+
+The additional spending cap is INR 0. Supabase authentication, Groq access, model compatibility and both Vercel deployments require runtime validation. No paid services, trial dependencies or automatic upgrades.
+
+| Phase | Delivery and exit evidence |
+| --- | --- |
+| 1. Product discovery and requirements | Define the hypotheses, rider segments, financial and safety rules, measurable targets and traceability. |
+| 2. UX/UI design | Retain the nine Stitch screens, responsive layouts, accessible controls and explicit simulation labels. |
+| 3. Technical foundation | Review the migration, then test isolated identities, transactions and permissions after approval. Validate reproducible seed/reset and freeze independent evaluation cases before AI development. |
+| 4. Core product and AI implementation | Prove the duplicate UPI journey first, then cancellation, safe clarification, role switching and both simulated support queues across eight scenarios. |
+| 5. Analytics, evaluation and quality assurance | Reconcile S08 metrics and calculator, run the independent 50-case harness and inspect S09 failures. Test safeguards, accessibility and regressions. |
+| 6. Deployment and portfolio presentation | Validate free deployment eligibility, live inference and fallback. Rehearse the five-minute walkthrough and publish genuine results, limitations and setup instructions. |
+
+Use the PRD criteria as phase exit checks. Simulate safety timers and notifications. Preserve security and failure tests. Treat sustained availability and enterprise load as future benchmarks.
+
+## DEC-012 — Thirteen-table relational foundation
+
+**Status** Approved · **Decision owner** Product Management
+
+Refine DEC-003, DEC-004, DEC-009 and DEC-010. Keep evidence, cases, receipts, independent assessments and audit history separate. Fold the obligation into trip and charge type, feedback into resolutions, and inference metadata into messages. Replace SQL policy catalogue retrieval with version-controlled demonstration configuration. Record the effective version on each decision. Backend and transaction guards must agree before executing. Use integer paise, explicit consent and one correction per disputed capture. Review partial or contradictory adjustments.
+
+## DEC-013 — Reproducible, isolated demonstrations
+
+**Status** Approved · **Decision owner** Product Management
+
+Use approximately 20 riders, 200 trips, 250 transactions and 100 historical support cases. Provision eight curated scenarios separately from immutable source fixtures. One fresh Supabase Auth subject identifies each visitor workspace. Server-authorised personas share only that workspace. Reset by retiring the old workspace and provisioning another. Never reset other visitors or benchmark evidence. Keep request and token caps across resets.
+
+## DEC-014 — Interactive INR impact model
+
+**Status** Approved · **Decision owner** Product Management
+
+Extend DEC-008 with the S08 INR calculator in PRD §15. Use independent eligibility as the VARR denominator and charge for all attempted cases. Keep any existing USD enterprise model separate. Distinguish hypothetical net variable savings from measured telemetry, actual spending and real-world results.
+
+## DEC-015 — Independent evaluation and quota protection
+
+**Status** Approved · **Decision owner** Product Management
+
+Retain DEC-008's 50-case distribution. Freeze independent expected outcomes in version-controlled fixtures before AI implementation. Separate debugging and prompt tuning from the benchmark. Restrict evaluation execution to an authorised local runner with shared quota controls. Persist run metadata, expected and actual outcomes and failure evidence. Show only genuine measurements. Do not give visitors an unrestricted inference trigger.

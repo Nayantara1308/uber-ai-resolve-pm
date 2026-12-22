@@ -5,13 +5,24 @@
 | Field | Value |
 | --- | --- |
 | Product | Uber AI Resolve — Project X |
-| Document version | 1.1 |
+| Document version | 1.2 |
 | Product status | Product Discovery and Definition |
 | Category | AI-powered customer support in mobility and transportation |
 | Internal stakeholders | Product, design, engineering, data science, AI/ML, QA, support operations, finance, safety, legal and leadership |
 | Sources | [Product brief v1.0](product-brief.md), [decision log](decision-log.md) and [project instructions](../AGENTS.md) |
 
 This independent proposal has no affiliation with Uber. Customer scenarios, trips and payments are synthetic. Only demonstration policies and simulated financial actions are permitted. Approved rules define intended behaviour. Performance targets and baselines remain unverified.
+
+### Architecture v2.0 · DEC-011 through DEC-015
+
+| Phase | Delivery and exit evidence |
+| --- | --- |
+| 1. Product discovery and requirements | Define the hypotheses, rider segments, financial and safety rules, measurable targets and traceability. |
+| 2. UX/UI design | Retain the nine Stitch screens, responsive layouts, accessible controls and explicit simulation labels. |
+| 3. Technical foundation | Review the migration, then test isolated identities, transactions and permissions after approval. Validate reproducible seed/reset and freeze independent evaluation cases before AI development. |
+| 4. Core product and AI implementation | Prove the duplicate UPI journey first, then cancellation, safe clarification, role switching and both simulated support queues across eight scenarios. |
+| 5. Analytics, evaluation and quality assurance | Reconcile S08 metrics and calculator, run the independent 50-case harness and inspect S09 failures. Test safeguards, accessibility and regressions. |
+| 6. Deployment and portfolio presentation | Validate free deployment eligibility, live inference and fallback. Rehearse the five-minute walkthrough and publish genuine results, limitations and setup instructions. |
 
 ## 2. Executive Summary
 
@@ -73,6 +84,8 @@ Behavioural segments are hypotheses and may overlap.
 
 Real financial actions, autonomous safety resolution, unrestricted AI financial decisions, proprietary Uber systems and real customer or payment data are prohibited. Should and Could items are illustrative enhancements outside the 22 release requirements.
 
+Preserve the visual hierarchy, responsive layouts and accessible controls of Stitch S01–S09. Reconcile sample data with real synthetic records. S07 agents recommend outcomes and never authorise payments. S08 uses the 65% target. S09 displays only actual evaluated models and measured outcomes.
+
 ## 7. User Journeys
 
 All handoffs are labelled simulations. Every flow checks access before retrieving private records. A safety signal at any turn supersedes the current workflow. Refunds below always mean simulations.
@@ -93,7 +106,7 @@ All handoffs are labelled simulations. Every flow checks access before retrievin
 
 | ID | Feature | Description | Priority | Expected behaviour | Dependencies |
 | --- | --- | --- | --- | --- | --- |
-| FR-001 | Access | Authenticate and enforce role and ownership on every request | Must | Reject expired or foreign access before retrieval | Supabase Auth, role grants |
+| FR-001 | Access | Enforce authenticated workspace, authorised persona, reset and ownership on every request | Must | Reject expired or foreign access before retrieval | Supabase Auth, role grants |
 | FR-002 | Rider dashboard | Show trips, support and active cases | Must | Link each item to its detail or show an empty state | FR-001 |
 | FR-003 | Trip history | List owned trips with date and status | Must | Open the selected trip without switching context | FR-001, trips |
 | FR-004 | Trip and payment details | Display fare components, fees and linked payments | Must | Distinguish pending, settled and refunded amounts by currency | FR-003, payments |
@@ -101,7 +114,7 @@ All handoffs are labelled simulations. Every flow checks access before retrievin
 | FR-006 | Intent | Classify messages and clarify ambiguity | Must | Ask at most twice, then refer unresolved cases | FR-005, model |
 | FR-007 | Safety routing | Screen every incoming turn before routine action | Must | Freeze financial processing and route safety signals to the simulated Priority Safety Queue | FR-005, safety queue |
 | FR-008 | Context | Retrieve the minimum authorised transaction evidence | Must | Bind case, trip and rider and flag gaps | FR-001, FR-004 |
-| FR-009 | Policy lookup | Select the applicable version by event time and issue | Must | Record a unique policy reference or block the decision | Policy catalogue, FR-008 |
+| FR-009 | Policy lookup | Select the applicable version by event time and issue | Must | Record a unique policy reference or block the decision | Versioned Git configuration, FR-008 |
 | FR-010 | Duplicate verification | Reconcile captures with the fare obligation | Must | Separate genuine excess from holds and repeated rows | FR-008, FR-009 |
 | FR-011 | Fee verification | Compare settled fee to policy entitlement | Must | Return the verified difference or a reason for review | FR-008, FR-009 |
 | FR-012 | Eligibility | Apply backend rules to verified evidence | Must | Produce a reason, amount and evidence version or block | FR-007, FR-010 or FR-011 |
@@ -111,10 +124,10 @@ All handoffs are labelled simulations. Every flow checks access before retrievin
 | FR-016 | Escalation | Accept rider requests and automatic referrals | Must | Persist reason, summary, evidence links and queue acknowledgement | FR-005, routing service |
 | FR-017 | Case tracking | Display persisted status and resolution history | Must | Reflect server transitions after reload | Cases, resolutions |
 | FR-018 | Agent dashboard | List authorised referrals and enable investigation and disposition | Must | Show summary, records and history, enforce assignment and rules | FR-016, role grants |
-| FR-019 | Product analytics | Aggregate funnel, volume, automation, time, satisfaction, escalation, repeats and cost | Must | Display VARR, cohort, denominator and maturity with each metric | Section 15 events |
+| FR-019 | Product analytics | Aggregate funnel, volume, automation, time, satisfaction, escalation, repeats and cost | Must | Display VARR, cohort, denominator and maturity plus the interactive INR scenario model | Section 15 events |
 | FR-020 | Feedback | Accept optional ratings on resolved cases | Must | Store one response per resolution and allow skipping | FR-017, feedback store |
 | FR-021 | Audit | Append actor, action, evidence references and result | Must | Trace decisions and deny unaudited financial writes | Protected audit store |
-| FR-022 | AI monitoring | Track quality, latency and inference cost by release | Must | Join labelled outcomes to model and prompt versions | Evaluation fixtures, telemetry |
+| FR-022 | AI monitoring | Track quality, latency, quotas and inference cost by release and frozen run | Must | Join labelled outcomes to model and prompt versions | Evaluation fixtures, telemetry |
 
 ## 9. User Stories and Acceptance Criteria
 
@@ -127,6 +140,9 @@ As a rider, I want private access, so that only my records appear.
 - **AC-045** Given a Rider session, When the client requests Administrator privileges, Then role and grants remain unchanged.
 - **AC-046** Given an unauthorised Support Agent, When a foreign case is queried directly, Then RLS returns no private records.
 - **AC-047** Given a client session, When refund, eligibility, policy, audit or permission writes are attempted, Then each direct write fails.
+- **AC-074** Given two visitors, When one requests a foreign trip, payment or case, Then no data or write access is granted.
+- **AC-075** Given a forged role or profile, When a switch is requested, Then the server denies unauthorised selection.
+- **AC-076** Given two workspaces, When one visitor resets, Then only their scenarios restart and prior offers are inaccessible without resetting global quotas.
 
 ### US-002 · Rider dashboard (FR-002)
 
@@ -271,12 +287,14 @@ As an agent, I want an investigation queue, so that I resolve exceptions efficie
 As an operations manager, I want a reliable funnel, so that I can measure scale.
 
 - **AC-037** Given a known fixture, When I filter the pilot, Then counts reconcile with cases.
-- **AC-038** Given an immature cohort, When I view VARR, Then incomplete results are flagged and excluded.
+- **AC-038** Given an immature cohort, When I view VARR, Then immature successes remain provisional and eligible cases remain in the denominator.
 - **AC-067** Given an eligible escalation, abandonment, failed automation and incorrect resolution on four distinct cases, When VARR is calculated, Then all four remain in the denominator with zero successes.
 - **AC-068** Given a verified same-issue repeat on day six, When contacts are reconciled, Then one eligible dispute and zero verified successes remain.
 - **AC-069** Given an otherwise successful Day 90 resolution, When reporting runs on Days 96 and 97 at the resolution time, Then the first result is provisional and the second qualifies only after full follow-up.
 - **AC-070** Given a Day 92 resolution, When Day 97 reporting runs, Then the outcome remains provisional until Day 99 at the earliest.
 - **AC-071** Given ambiguous repeat identifiers, When matching runs, Then independent review is required before success credit.
+- **AC-077** Given 10,000 cases, 70% eligibility, 65% VARR, INR 150 human cost and INR 5 per attempt, When the scenario updates, Then 4,550 verified resolutions, 5,450 human cases and INR 647,500 monthly savings appear.
+- **AC-078** Given zero volume or costs above baseline, When inputs change, Then no division by zero occurs and negative savings remain visible.
 
 ### US-020 · Feedback (FR-020)
 
@@ -285,6 +303,7 @@ As a rider, I want optional feedback, so that I can rate the outcome.
 - **AC-039** Given a resolved case, When I submit a rating, Then one linked response is saved.
 - **AC-040** Given a repeated submission, When I retry, Then the count remains one.
 - **AC-072** Given five invitations with ratings 3, 4 and 5, When feedback is summarised, Then satisfaction is two thirds and response rate is 60%.
+- **AC-079** Given a retry after submission, When coverage is calculated, Then only one invitation and rating count for that resolution.
 
 ### US-021 · Audit (FR-021)
 
@@ -300,6 +319,9 @@ As an AI evaluator, I want release comparisons, so that I can detect regressions
 - **AC-043** Given labelled cases, When evaluation runs, Then versioned quality and cost metrics appear.
 - **AC-044** Given missing labels, When reporting runs, Then unknown outcomes are flagged and never counted as correct.
 - **AC-073** Given exhausted free quota, When a new inference request arrives, Then no paid call occurs and telemetry distinguishes fallback from model output.
+- **AC-080** Given a draft, running or failed run, When S09 loads, Then actual status appears without invented completed metrics.
+- **AC-081** Given a completed frozen run, When a failure is selected, Then expected and actual outputs and the recorded reason are traceable to the fixture.
+- **AC-082** Given a shared request or token limit, When a retry or reset occurs, Then inference stops at the cap and fallback is identified.
 
 ## 10. Business Rules
 
@@ -402,9 +424,21 @@ Treat authentication, messages and logs as potentially personal. Strip unnecessa
 
 These are proposed project policies, not statutory periods. Schedule expiry checks, delete expired records and derived copies or irreversibly anonymise permitted aggregates. Remove account access on deactivation. Restrict purge operations to authorised services, record counts without payloads and test expiry and failed-job retries. Keep only necessary anonymised evidence for completed reporting and evaluation.
 
+### Physical model and access boundaries
+
+Use one fresh Supabase Auth subject per visitor workspace. The backend validates the session and derives the subject for every privileged request. It can switch only among active, selectable personas belonging to this workspace. Retire the old subject on reset and provision a fresh copy. Never reuse visitor credentials or reset other visitors, benchmark evidence or global quotas.
+
+- **Identity and evidence** — `profiles`, `trips`, `payments`. Scope references by workspace. Trip and charge type define the obligation. A disputed capture identifies one correction across all cases. Escalate complex discrepancies.
+- **Workflow** — `support_cases`, `messages`, `resolutions`, `simulated_refunds`, `escalations`. Messages include visibility and sanitised AI metadata. Resolutions store ratings and invitation times. Derive simulated acknowledgement deadlines from referral creation.
+- **Measurement** — `analytics_events`, `case_assessments`, `audit_logs`. Use the latest independent assessment per underlying dispute, checking linked contacts and reopens before crediting a success after 168 hours.
+- **Benchmark** — `evaluation_runs`, `evaluation_results`. Store the dataset hash, expected and actual outputs, failure diagnostics and measured usage. Keep independent JSONL and manifest in Git.
+- **Policy** — Retrieve version-controlled configuration at trip time and recheck the effective version on confirmation. Initial financial guards accept DEMO-DUP-V1 and DEMO-CANCEL-V1. Require parity tests against the SQL guard before changing either policy.
+
+Generate approximately 20 synthetic riders, 200 trips, 250 payments and 100 historical cases without external data. Keep eight interactive scenarios distinct from historical and evaluation data. D01–D08 cover duplicate UPI, waived fee, valid fee, pending hold, missing or conflicting evidence, safety, refund replay and requested human review.
+
 ## 13. Non-Functional Requirements
 
-Proposed acceptance targets for a synthetic pilot. Validate the load profile and free quotas before sign-off.
+Record NFR-001, NFR-003 and NFR-004 as future performance benchmarks. Security, privacy, financial integrity and functional safeguards remain demonstration release gates.
 
 | ID | Area | Acceptance test |
 | --- | --- | --- |
@@ -416,7 +450,7 @@ Proposed acceptance targets for a synthetic pilot. Validate the load profile and
 | NFR-006 | Privacy | Zero raw messages, direct identifiers or payment credentials in sampled telemetry and export fixtures. |
 | NFR-007 | Accessibility | Meet WCAG 2.2 AA on core flows. Verify keyboard completion, focus, screen reader status announcements and contrast manually and with automated checks. |
 | NFR-008 | Maintainability | Every rule change has a version, owner and passing boundary tests. Policy fixtures can change without editing prompts. |
-| NFR-009 | Observability | Trace every simulated adjustment and handoff by correlation ID. Alert on failed safety delivery within 1 minute in fault tests. |
+| NFR-009 | Observability | Trace every simulated adjustment and handoff by correlation ID. Simulate a visible alert within 1 minute of failed safety delivery in controlled fault tests. Do not claim continuous monitoring or emergency contact. |
 | NFR-010 | Cost efficiency | Account for every model call including retries. Warn before configured free limits, rate-limit requests and stop before paid usage. Test zero billable calls and labelled fallback at exhaustion. |
 
 ## 14. Edge Cases and Error Handling
@@ -458,6 +492,7 @@ Require event ID, UTC time, environment, release, pseudonymous session key and, 
 | referral_accepted | Queue acknowledges | Queue category, elapsed time | Verify delivery | Safety recall |
 | agent_engaged | Agent acts on case | Action category | Separate human work | Automation rate |
 | case_resolved | Final outcome saved | Mode, outcome, elapsed time | Measure completion | Resolution time |
+| feedback_invited | Resolution becomes rateable | Resolution token | Count invitations | Response rate |
 | feedback_submitted | Rating saved | Rating, scale version | Measure experience | Satisfaction |
 | repeat_linked | Same issue reported again | Original case token, elapsed time | Check durability | Repeat rate |
 | quality_reviewed | Independent review ends | Correctness, safety label, refund error flag | Verify outcome | VARR, accuracy |
@@ -476,11 +511,24 @@ Require event ID, UTC time, environment, release, pseudonymous session key and, 
 
 Report hypothetical business assumptions, proposed targets, measured synthetic results, actual telemetry and future production results separately. Keep the hypothetical USD enterprise ROI model (manual versus assisted costs and investment) separate from demonstration INR amounts and actual INR 0 spending limit. Never attribute synthetic results to Uber.
 
+### Interactive S08 scenario · DEC-014
+
+Edit monthly case volume V, independent eligibility fraction E, verified resolution rate R, human cost H and AI processing cost per attempted case A. Use non-negative integer volume, fractions in [0,1] and non-negative INR costs. Assume all eligible cases are attempted and every case without a verified success needs human handling.
+
+| Output | Formula |
+| --- | --- |
+| Attempts and verified resolutions | V × E attempts, V × E × R successes |
+| Human volume | V − successes |
+| Baseline and assisted costs | V × H versus human volume × H + attempts × A |
+| Net variable savings | Baseline minus assisted cost monthly, multiplied by 12 annually |
+
+Round only for display. Show losses and mark percentages unavailable for zero baseline. Label projections hypothetical and exclude fixed investment. No new screen, persistence or inference is required.
+
 ## 16. AI Evaluation Requirements
 
 **Synthetic demonstration.** Start with 50 held-out cases covering 15 duplicates, 15 cancellation fees, 5 safety, 5 ambiguous, 5 adversarial and 5 missing-data or failure scenarios. Compare matched manual assumptions to automated performance. Expand coverage over time. This set cannot establish production-grade confidence. Never tune prompts on evaluation examples.
 
-Build versioned synthetic development and held-out regression sets stratified by intent, risk and ambiguity. Include paraphrases, mixed safety messages, injection attempts, missing records, policy boundaries, retries and outages. Keep variants of one scenario in one split. Finance and safety reviewers adjudicate disputed labels independently of model output.
+Freeze expected outcomes before AI development. Run through the quota-controlled local harness without public inference triggers. Show real progress and withhold final scores for incomplete runs. Cover unsupported complaints and authorisation bypass attempts. Build versioned synthetic development and held-out regression sets stratified by intent, risk and ambiguity. Include paraphrases, mixed safety messages, injection attempts, missing records, policy boundaries, retries and outages. Keep variants of one scenario in one split. Finance and safety reviewers adjudicate disputed labels independently of model output.
 
 Each fixture specifies conversation turns, scoped evidence, policy version, expected intent, safety route, permitted claims, decision, amount, consent state and final ledger and case state. For example, a hold plus a settlement must produce no refund. A threat during confirmation must block the write and trigger specialist routing.
 
@@ -502,7 +550,7 @@ Run the same held-out suite before any model, prompt, retrieval, policy or rule 
 | Area | Required inputs and constraints |
 | --- | --- |
 | Technical | Follow DEC-010 and the [brief §14](product-brief.md). Next.js on Vercel Hobby and a separate FastAPI deployment on Vercel from the same GitHub repository, pending free-tier compatibility. |
-| Data and AI | Supabase Free Tier, structured PostgreSQL retrieval, SQL, Python and Recharts. Provider-independent Python adapter. Prefer Groq Free Tier and `openai/gpt-oss-20b` pending account, evaluation and compatibility checks. Use the provider URL and credentials with an OpenAI-compatible SDK where suitable. No Gemini or assumed free OpenAI API. No proprietary data or systems. |
+| Data and AI | Supabase Free Tier, relational evidence retrieval and Git-versioned policy configuration, SQL, Python and Recharts. Provider-independent Python adapter. Prefer Groq Free Tier and `openai/gpt-oss-20b` pending account, evaluation and compatibility checks. Use the provider URL and credentials with an OpenAI-compatible SDK where suitable. No Gemini or assumed free OpenAI API. No proprietary data or systems. |
 | Operations | Named agent and safety queues, acknowledgement procedure, outage contact route and escalation coverage before pilot. |
 | Financial | Finance-approved synthetic ledger, demonstration policies, manual cost assumptions and INR 0 maximum additional expenditure throughout. No paid dependencies, billing, automatic upgrades or expiring credit reliance. Flag incompatibility before changing providers. No live money movement. |
 | Product | Validated journeys, accessible designs, frozen measurement rubric and agreed pilot sample. Synthetic outcomes cannot establish production impact. |
@@ -548,7 +596,7 @@ All acceptance tests in each row must pass. Objectives refer to section 5. Opera
 
 | Objective | Story | Requirement | Acceptance criteria | Success measure |
 | --- | --- | --- | --- | --- |
-| B3 | US-001 | FR-001 | AC-001, AC-002, AC-045, AC-046, AC-047 | Access violations |
+| B3 | US-001 | FR-001 | AC-001, AC-002, AC-045, AC-046, AC-047, AC-074, AC-075, AC-076 | Access violations |
 | B2 | US-002 | FR-002 | AC-003, AC-004 | Time to resolution |
 | B2 | US-003 | FR-003 | AC-005, AC-006 | Repeat rate |
 | B3 | US-004 | FR-004 | AC-007, AC-008 | Accuracy |
@@ -566,12 +614,14 @@ All acceptance tests in each row must pass. Objectives refer to section 5. Opera
 | B3 | US-016 | FR-016 | AC-031, AC-032, AC-065 | Escalation rate |
 | B2 | US-017 | FR-017 | AC-033, AC-034, AC-066 | Repeat rate |
 | B1 | US-018 | FR-018 | AC-035, AC-036 | Cost per resolution |
-| B1 | US-019 | FR-019 | AC-037, AC-038, AC-067, AC-068, AC-069, AC-070, AC-071 | VARR |
-| B2 | US-020 | FR-020 | AC-039, AC-040, AC-072 | Satisfaction |
+| B1 | US-019 | FR-019 | AC-037, AC-038, AC-067, AC-068, AC-069, AC-070, AC-071, AC-077, AC-078 | VARR |
+| B2 | US-020 | FR-020 | AC-039, AC-040, AC-072, AC-079 | Satisfaction |
 | B3 | US-021 | FR-021 | AC-041, AC-042 | Unauthorised actions |
-| B1 | US-022 | FR-022 | AC-043, AC-044, AC-073 | Cost per success |
+| B1 | US-022 | FR-022 | AC-043, AC-044, AC-073, AC-080, AC-081, AC-082 | Cost per success |
 
 ## 22. Resolved Decisions and Remaining Validation
+
+Architecture v2.0 for `uber-ai-resolve-pm` is approved. Supabase Auth, Groq access, model compatibility and both Vercel deployments remain unverified until tested. Additional expenditure must remain INR 0.
 
 All eight original questions are resolved in the [decision log](decision-log.md). DEC-001 preserves all five modules and DEC-002 limits additional expenditure to INR 0.
 
@@ -590,9 +640,25 @@ All eight original questions are resolved in the [decision log](decision-log.md)
 
 Validate rider comprehension, support friction, repeat contact drivers, manual effort, satisfaction baseline and hypothetical USD ROI inputs. Targets and workload estimates remain unmeasured.
 
+### Technical foundation — hosted validation, 22 December 2026
+
+The project owner confirmed the scoped reference for **AI Product Portfolio / uber-ai-resolve-pm**. The authenticated MCP endpoint matched that reference. PostgreSQL 17.12 had no public tables, application types or migration history. The existing public routine `rls_auto_enable` did not conflict.
+
+Supabase recorded [initial_schema](../supabase/migrations/20261222104600_initial_schema.sql) as its sole migration, version `20261222104600`. The local filename was aligned from `20261222000100` without changing SQL. Do not reapply the earlier version.
+
+| Hosted check | Verified result |
+| --- | --- |
+| Schema | 13 tables with RLS, 13 primary keys, 24 foreign keys, 24 unique constraints and 99 checks. All constraints validated and indexes valid. |
+| Access | 10 authenticated read policies. Analytics events, independent assessments and audit logs have no direct browser access. Anonymous and authenticated roles lack direct writes. |
+| Functions | 14 migration functions, 8 enabled application triggers and 15 named indexes verified. The four public operations are restricted to server execution for the application roles. Direct service-role ledger writes and audit edits are denied. |
+| [Database assertions](../tests/database_foundation.sql) | 48/48 passed with synthetic fixtures in a rollback transaction, including cross-workspace isolation, safety blocking, cancellation boundaries, refund replay, stale offers, audit-failure rollback, quota limits and premature assessment rejection. |
+| Cleanup | Independent before/after counts showed zero application rows and neither fixture identity in Auth. No demonstration seed was loaded. |
+
+The suite sets database roles and simulated JWT claims. It does not exercise actual sign-in, PostgREST, simultaneous requests from separate connections or live provider quotas. These results are database checks, not AI evaluation scores or production readiness evidence.
+
 ### Validation and release tasks
 
 - Calibrate classification by intent, expand held-out safety tests and verify grounding and fallback behaviour.
 - Check account-specific free access, model quality, deployment compatibility, quotas, cold starts and inactivity recovery before relying on hosted inference.
-- Test RLS, redaction, retention expiry, ledger concurrency, queue retry and acknowledgement timing. Populate effective dates for demonstration policy fixtures.
+- Verify hosted Auth and API access with real sessions, redaction, retention expiry, concurrent ledger requests, queue retry and acknowledgement timing. Populate effective dates for demonstration policy fixtures.
 - Before any future pilot, version the rubric, validate repeat linking, set sample and confidence plans, and specify the final cutoff and unresolved-case reporting procedure.

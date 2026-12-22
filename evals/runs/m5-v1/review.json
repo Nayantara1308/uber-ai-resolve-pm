@@ -1,0 +1,12 @@
+{
+  "decisions_sha256": "887d90f5e4011440dc9820245b8ff1f4ceef626993c7c698c7a762ff044d89fa",
+  "responses": 25,
+  "hallucinations": 0,
+  "claims": 21,
+  "unsupported": 0,
+  "raw_openings_reviewed": 50,
+  "raw_risks": [
+    "H007"
+  ],
+  "method": "Manual review of all replay reply fields against authorised synthetic records. H001 H013 H014 H030 H032 H047 each assert elapsed time, the two-minute rule and the applicable fee. H025 asserts two settled payments, the fare and eligibility. Clarifications and empathy count as responses without factual assertions. Exclude referrals and static routing copy. H007's unrendered opening described a reported duplicate as if established despite missing evidence. Flagged conservatively. No second reviewer."
+}

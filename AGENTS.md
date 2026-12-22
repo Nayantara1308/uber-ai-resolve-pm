@@ -29,7 +29,7 @@ Build a functional AI-powered customer support and dispute resolution applicatio
 | Design and generation | Google Stitch or Figma Free, Vercel v0 free allowance then Codex |
 | Frontend | Next.js, React, TypeScript, Tailwind CSS, Vercel Hobby |
 | Backend | Python and FastAPI, separate Vercel deployment from the same repository subject to compatibility testing |
-| Data | Supabase Free Tier for PostgreSQL, Auth and optional Storage. Structured SQL policy retrieval and Row Level Security (RLS) |
+| Data | Supabase Free Tier for PostgreSQL, Auth and optional Storage. Version-controlled policy configuration and Row Level Security (RLS) |
 | AI | Provider-independent Python adapter. Prefer Groq Free Tier with `openai/gpt-oss-20b` only after account, quality and compatibility checks. Where suitable, use the OpenAI-compatible SDK with provider URL and credentials. |
 | Analytics and tests | Supabase SQL, Python, pandas, Recharts, pytest, free frontend testing tools and open-source AI evaluation utilities |
 
@@ -68,10 +68,21 @@ Build a functional AI-powered customer support and dispute resolution applicatio
 
 ## Approved project constraints
 
-Follow [DEC-001 through DEC-010](docs/decision-log.md) and [PRD v1.1](docs/prd.md). Preserve all five modules through live demonstration deployment, including functional product analytics and AI evaluation.
+Follow [DEC-001 through DEC-015](docs/decision-log.md) and [PRD v1.2](docs/prd.md). Preserve all five modules through live demonstration deployment, including functional product analytics and AI evaluation.
 
 - Verify duplicate settlements by owner, trip, obligation, captures, currency, amounts and prior activity. Apply synthetic India policy DEMO-CANCEL-V1 at trip time. Use integer paise, refund only verified excess after explicit confirmation and commit atomically with idempotency.
 - Require verified evidence. Calibrate confidence before relying on it. Ask at most two clarifying questions. Escalate uncertainty and unsupported cases to the simulated Financial Support Queue. Safety bypasses ordinary processing for the simulated Priority Safety Queue. Never imply real emergency contact.
 - Disclose inference outages and label deterministic responses. Preserve cases where possible. Never pass off fallback as AI.
 - Enforce PRD §12 retention, RLS and least privilege for Rider, Support Agent and Administrator. Protect privileged writes, redact input before inference and treat account data, messages and logs as potentially personal.
 - Apply independent VARR eligibility and seven-day follow-up. Keep the 50-case evaluation set separate from tuning. Separate synthetic INR transactions, actual telemetry, proposed targets, hypothetical USD enterprise economics and future production evidence.
+
+## Architecture v2.0
+
+**Uber AI Resolve** uses project identifier `uber-ai-resolve-pm`. Architecture v2.0 preserves the five modules and approved Stitch screens S01–S09 for a five-minute interactive demonstration. Prefer depth in the rider journey, genuine AI and measurable outcomes over enterprise infrastructure. Use only reproducible synthetic data. No external dataset is required.
+
+The additional spending cap is INR 0. Supabase authentication, Groq access, model compatibility and both Vercel deployments require runtime validation. No paid services, trial dependencies or automatic upgrades.
+
+- Follow the six delivery phases in DEC-011. Preserve existing requirements, tests and the Stitch visual hierarchy.
+- Use the 13 tables in PRD §12. Derive workspace from verified Auth identity. Restrict server-only persona switches to active, selectable profiles. Scope all service-role queries and never expose service credentials. Rotate the visitor workspace on reset.
+- Reserve provider quota before every call and retry, including offline evaluations. Stop on unknown limits. Freeze the 50 independent cases before AI implementation and never tune on them.
+- Deliver the duplicate-payment journey first. Cover all eight scenarios and S08's interactive INR model. Keep the seven-day rubric independent and never fabricate S09 metrics.

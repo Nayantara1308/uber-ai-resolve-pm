@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body {
+    background: #f5f5f5;
+    font:
+      400 14px/22px Inter,
+      sans-serif;
+    color: #000;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font:
+      700 24px/32px Inter,
+      sans-serif;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font:
+      600 16px/24px Inter,
+      sans-serif;
+    letter-spacing: -0.1px;
+  }
+  h3,
+  strong,
+  b {
+    font-weight: 600;
+  }
+  p,
+  small {
+    color: #545454;
+  }
+  small {
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+    border-radius: 12px;
+  }
+  button {
+    font-weight: 600;
+    transition: background 0.12s;
+  }
+  button:hover {
+    background: #eee;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  input:not([type="radio"]),
+  textarea,
+  select {
+    background: white;
+    border: 1px solid #c6c6c6;
+    padding: 10px 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  input[type="radio"] {
+    accent-color: black;
+    width: 18px;
+    min-height: 20px;
+    flex-shrink: 0;
+  }
+  :focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+  }
+  th,
+  td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e2e2;
+    white-space: nowrap;
+  }
+  th {
+    font-size: 12px;
+    color: #545454;
+    background: #f5f5f5;
+  }
+}
+@layer components {
+  .stack {
+    @apply flex flex-col gap-4 min-w-0;
+  }
+  .line {
+    @apply flex items-center justify-between gap-2 flex-wrap;
+  }
+  .card {
+    @apply stack bg-white border border-line rounded-2xl p-4 shadow-sm;
+  }
+  .action {
+    @apply flex items-center justify-center gap-2 bg-black text-white hover:bg-neutral-800 py-3 px-4 rounded-xl;
+  }
+  .secondary {
+    @apply flex items-center justify-center gap-2 border border-line px-3 bg-white;
+  }
+  .bar {
+    @apply sticky top-0 z-20 bg-white border-b border-line p-3 flex items-center gap-3;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-lg bg-neutral-100 text-muted font-semibold text-xs px-2 py-1;
+  }
+  .blue {
+    color: #174bb3;
+    background: #eaf1ff;
+  }
+  .green {
+    color: #126432;
+    background: #dcfce7;
+  }
+  .red {
+    color: #991b1b;
+    background: #fee2e2;
+  }
+  .amber {
+    color: #92400e;
+    background: #fef3c7;
+  }
+  .phone {
+    @apply w-full max-w-[680px] mx-auto min-h-dvh flex flex-col;
+  }
+  .composer {
+    @apply bg-white border border-line rounded-2xl flex items-center p-3 gap-2 shadow-sm;
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  .rider-nav {
+    max-width: inherit;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .progress {
+    @apply flex items-center font-semibold text-xs gap-2 px-4 py-3;
+  }
+  .progress::before {
+    content: "";
+    @apply size-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin;
+  }
+  .disclose {
+    @apply text-xs text-muted bg-[#f1f1f1] px-4 py-1 border-b border-line;
+  }
+}
+main:focus {
+  outline: none;
+}
+button.card:hover:not(:disabled) {
+  background: white;
+  border-color: #545454;
+}
+.phone main,
+.desk main {
+  scroll-margin-block: 90px;
+}
+.phone :is(button, input, summary) {
+  scroll-margin-block: 88px;
+}
+.screen-4 .bar {
+  position: static;
+}
+.screen-4 main {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+.phone main .card,
+.desk main .card {
+  min-width: 0;
+}
+.desk {
+  max-width: 1680px;
+  margin: auto;
+}
+.desk aside nav button {
+  text-align: left;
+}
+.desk table button {
+  width: max-content;
+}
+.desk .card:has(table) {
+  padding: 16px;
+  overflow: hidden;
+}
+.desk td {
+  max-width: 340px;
+}
+.desk tbody tr:hover {
+  background: #f9fafb;
+}
+@media (min-width: 840px) {
+  .phone {
+    max-width: 1060px;
+  }
+  .phone .bar {
+    padding: 16px 24px;
+    border-radius: 0 0 16px 16px;
+  }
+  .phone main {
+    padding-inline: 24px;
+    gap: 20px;
+  }
+  .phone main .card {
+    padding: 20px;
+  }
+  .phone h1:not(.bar h1) {
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: -0.8px;
+  }
+  .phone .bar h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .phone small,
+  .desk small {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .screen-1 main {
+    display: grid;
+    align-content: center;
+    grid-template-columns: 1fr 1.25fr;
+    grid-template-rows: auto auto;
+    column-gap: 48px;
+  }
+  .screen-1 main header {
+    align-self: end;
+  }
+  .screen-1 main header > span {
+    width: 52px;
+    height: 52px;
+  }
+  .screen-1 main section {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 28px !important;
+  }
+  .screen-1 main aside {
+    align-self: start;
+  }
+  .screen-1 fieldset label {
+    padding: 16px;
+  }
+  .screen-2 main,
+  .screen-3 main,
+  .screen-5 main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .screen-2 main > div,
+  .screen-3 main > button,
+  .screen-5 main > button {
+    grid-column: 1 / -1;
+  }
+  .screen-2 main > section:first-of-type {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .screen-3 main > section:last-of-type {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: stretch;
+  }
+  .screen-5 main > section:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .screen-4 main {
+    width: 100%;
+    max-width: 840px;
+    margin-inline: auto;
+  }
+  .screen-4 main [aria-live] > div {
+    width: fit-content;
+    max-width: 82%;
+  }
+  .screen-4 main [aria-live] > div.bg-black {
+    align-self: flex-end;
+  }
+  .screen-4 .composer input {
+    font-size: 16px;
+  }
+  .rider-nav {
+    border-radius: 16px 16px 0 0;
+  }
+  .desk h1 {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+  .desk h2 {
+    font-size: 17px;
+  }
+  .desk main .card {
+    padding: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .desk aside {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+  }
+}
+.material-symbols-outlined {
+  font-size: 21px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.tag .material-symbols-outlined {
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

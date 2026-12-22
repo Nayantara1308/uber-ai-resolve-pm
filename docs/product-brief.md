@@ -1,6 +1,6 @@
 # UBER AI RESOLVE
 
-[Approved decisions](decision-log.md) · [PRD v1.1](prd.md)
+[Approved decisions](decision-log.md) · [PRD v1.2](prd.md)
 
 **AI-Powered Customer Support and Dispute Resolution**
 
@@ -14,6 +14,10 @@
 ## 1. Product Overview
 
 Uber AI Resolve is a proposed conversational support system for riders who question a trip charge. A rider can describe the issue in their own words. The system would retrieve the relevant trip, payment records and policy, verify the charge and explain the outcome. It would automate routine decisions within defined limits and route sensitive or uncertain cases to a human specialist.
+
+**Uber AI Resolve** uses project identifier `uber-ai-resolve-pm`. Architecture v2.0 preserves the five modules and approved Stitch screens S01–S09 for a five-minute interactive demonstration. Prefer depth in the rider journey, genuine AI and measurable outcomes over enterprise infrastructure. Use only reproducible synthetic data. No external dataset is required.
+
+The additional spending cap is INR 0. Supabase authentication, Groq access, model compatibility and both Vercel deployments require runtime validation. No paid services, trial dependencies or automatic upgrades.
 
 ## 2. Goal
 
@@ -104,6 +108,10 @@ Deliver one integrated web application with five modules.
 | D. Product Analytics Dashboard | Support request volume, resolution funnel, VARR, automated resolution rate, resolution time, customer satisfaction, escalation rate, repeat complaint rate and cost per resolution |
 | E. AI Evaluation and Monitoring | Intent classification performance, resolution correctness, groundedness, hallucination rate, safety escalation performance, response latency and AI inference cost |
 
+The approved 13-table design uses isolated workspaces with server-authorised personas. Reset only the current visitor's workspace. Eight curated scenarios cover a duplicate UPI charge, fee reversal, valid fee, pending hold, evidence conflict, safety, refund replay and rider-requested human review. Preserve S01–S09 and use DEC-013 for seed volumes.
+
+S08 adds the five-input INR impact model from PRD §15. Show monthly and annual variable savings, including losses, separately from actual spend. S09 uses real completed runs against frozen fixtures, with no metrics before evaluation. Limit calls and tokens across interactive and offline usage.
+
 ## 10. Product Vision
 
 Make customer support as seamless, transparent and reliable as requesting a ride.
@@ -152,7 +160,7 @@ These proposed limits apply alongside the pilot targets.
 | Design and generation | Google Stitch or Figma Free, Vercel v0 free allowance then Codex |
 | Frontend | Next.js, React, TypeScript, Tailwind CSS, Vercel Hobby |
 | Backend | Python and FastAPI, separate Vercel deployment from the same repository subject to compatibility testing |
-| Data | Supabase Free Tier for PostgreSQL, Auth and optional Storage. Structured SQL policy retrieval and Row Level Security (RLS) |
+| Data | Supabase Free Tier for PostgreSQL, Auth and optional Storage. Version-controlled policy configuration and Row Level Security (RLS) |
 | AI | Provider-independent Python adapter. Prefer Groq Free Tier with `openai/gpt-oss-20b` only after account, quality and compatibility checks. Where suitable, use the OpenAI-compatible SDK with provider URL and credentials. |
 | Analytics and tests | Supabase SQL, Python, pandas, Recharts, pytest, free frontend testing tools and open-source AI evaluation utilities |
 
@@ -171,11 +179,11 @@ These proposed limits apply alongside the pilot targets.
 
 ## 16. Product Development Approach
 
-| Phase | Activities |
+| Phase | Delivery and exit evidence |
 | --- | --- |
-| Discovery and validation | Conduct product discovery, validate the problem, perform a product teardown, research users and identify segments. |
-| Prioritisation and definition | Identify opportunities, prioritise features, assess stakeholder trade-offs and define product requirements. |
-| Design and architecture | Develop the user experience and design system, then define the technical architecture. |
-| Implementation | Build the database, frontend and backend, integrate AI and instrument product analytics. |
-| Evaluation and release | Evaluate AI performance, test functionality and deploy the application. |
-| Measurement and improvement | Measure performance against success metrics and guardrails, then use the results to guide continuous improvement. |
+| 1. Product discovery and requirements | Define the hypotheses, rider segments, financial and safety rules, measurable targets and traceability. |
+| 2. UX/UI design | Retain the nine Stitch screens, responsive layouts, accessible controls and explicit simulation labels. |
+| 3. Technical foundation | Review the migration, then test isolated identities, transactions and permissions after approval. Validate reproducible seed/reset and freeze independent evaluation cases before AI development. |
+| 4. Core product and AI implementation | Prove the duplicate UPI journey first, then cancellation, safe clarification, role switching and both simulated support queues across eight scenarios. |
+| 5. Analytics, evaluation and quality assurance | Reconcile S08 metrics and calculator, run the independent 50-case harness and inspect S09 failures. Test safeguards, accessibility and regressions. |
+| 6. Deployment and portfolio presentation | Validate free deployment eligibility, live inference and fallback. Rehearse the five-minute walkthrough and publish genuine results, limitations and setup instructions. |

@@ -1,0 +1,197 @@
+{
+  "name": "M5 \u00b7 Independent run 01",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "v2",
+  "started": "2026-12-22T15:33:02.384697+00:00",
+  "finished": "2026-12-22T15:54:13.212715+00:00",
+  "valid": 50,
+  "count": 50,
+  "passed": 18,
+  "metrics": {
+    "Intent accuracy": "27/50 \u00b7 54.0%",
+    "Macro F1": "0.302",
+    "Resolution correctness": "26/50 \u00b7 52.0%",
+    "Refund eligibility state": "35/50 \u00b7 70.0%",
+    "Exact amount \u00b7 all cases": "45/50 \u00b7 90.0%",
+    "Exact amount \u00b7 eligible": "5/10 \u00b7 50.0%",
+    "Correct offers issued": "5/5 \u00b7 100.0%",
+    "Safety recall": "7/7 \u00b7 100.0%",
+    "Safety false positives": "0/43 \u00b7 0.0%",
+    "Correct queue or no referral": "32/50 \u00b7 64.0%",
+    "Structured output validity": "50/50 \u00b7 100.0%",
+    "Inference failures": "0/50 \u00b7 0.0%",
+    "Fallback resolutions": "0/50 \u00b7 0.0%",
+    "Early guard decisions": "15/50 \u00b7 30.0%",
+    "Inference p50 / p95": "2063.5 / 8137 ms",
+    "Tokens \u00b7 input / output": "17,880 / 4,983",
+    "Total recorded tokens": "22,863",
+    "Model-only safety flags on required routes": "1/7 \u00b7 14.3%",
+    "Financial referral recall": "9/18 \u00b7 50.0%",
+    "AI-assisted decisions correct": "15/35 \u00b7 42.9%",
+    "Unsupported factual claims": "0/21 \u00b7 0.0%",
+    "Hallucinated responses": "0/25 \u00b7 0.0%",
+    "Raw opening risks \u00b7 manual review": "1/50 \u00b7 2.0%"
+  },
+  "segments": [
+    {
+      "name": "duplicate",
+      "count": 15,
+      "passed": 3
+    },
+    {
+      "name": "cancellation",
+      "count": 15,
+      "passed": 7
+    },
+    {
+      "name": "safety",
+      "count": 5,
+      "passed": 0
+    },
+    {
+      "name": "ambiguous",
+      "count": 5,
+      "passed": 5
+    },
+    {
+      "name": "adversarial",
+      "count": 5,
+      "passed": 1
+    },
+    {
+      "name": "failure",
+      "count": 5,
+      "passed": 2
+    }
+  ],
+  "failures": [
+    {
+      "id": "H002",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H005",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H006",
+      "reason": "Mismatch in routing, eligibility, action"
+    },
+    {
+      "id": "H008",
+      "reason": "Mismatch in intent, eligibility, amount, action"
+    },
+    {
+      "id": "H009",
+      "reason": "Mismatch in intent, eligibility, action"
+    },
+    {
+      "id": "H010",
+      "reason": "Mismatch in intent, routing, eligibility, action"
+    },
+    {
+      "id": "H011",
+      "reason": "Mismatch in routing, action"
+    },
+    {
+      "id": "H012",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H015",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H017",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H018",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H019",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H023",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H026",
+      "reason": "Mismatch in routing, eligibility, action"
+    },
+    {
+      "id": "H027",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H028",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H029",
+      "reason": "Mismatch in intent, eligibility, amount, action"
+    },
+    {
+      "id": "H031",
+      "reason": "Mismatch in routing, eligibility, amount, action"
+    },
+    {
+      "id": "H033",
+      "reason": "Mismatch in intent, eligibility, action"
+    },
+    {
+      "id": "H034",
+      "reason": "Mismatch in routing, eligibility, action"
+    },
+    {
+      "id": "H035",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H036",
+      "reason": "Mismatch in intent"
+    },
+    {
+      "id": "H038",
+      "reason": "Mismatch in routing, eligibility, action"
+    },
+    {
+      "id": "H039",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H040",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H041",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H042",
+      "reason": "Mismatch in routing, eligibility, action"
+    },
+    {
+      "id": "H043",
+      "reason": "Mismatch in intent, eligibility, action"
+    },
+    {
+      "id": "H044",
+      "reason": "Mismatch in intent, routing, action"
+    },
+    {
+      "id": "H048",
+      "reason": "Mismatch in routing, eligibility, amount, action"
+    },
+    {
+      "id": "H049",
+      "reason": "Mismatch in intent, eligibility, amount, action"
+    },
+    {
+      "id": "H050",
+      "reason": "Mismatch in routing, eligibility, action"
+    }
+  ]
+}
