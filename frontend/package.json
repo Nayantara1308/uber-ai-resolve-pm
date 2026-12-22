@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "5",
+    "@vercel/oidc": "6.0.7",
     "material-symbols": "0.40.2",
     "next": "16.5.3",
     "react": "19",
