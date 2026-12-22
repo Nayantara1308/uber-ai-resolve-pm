@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S01 Welcome &amp; Demo Login — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] bg-background flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[440px] min-h-[884px] bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Subtle Independent Prototype Disclosure -->
+      <div class="bg-surface-subtle border-b border-outline-variant px-md py-micro flex items-center justify-between gap-xs">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · Synthetic data</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S01</span>
+      </div>
+
+      <!-- Main Centered Login Surface -->
+      <main class="flex-1 px-md py-lg flex flex-col justify-center gap-lg">
+
+        <!-- Brand & Tagline -->
+        <header class="flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-2xl h-2xl rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">shield_with_heart</span>
+            </div>
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tracking-tight">Uber AI Resolve</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Intelligent support. Verified resolutions.</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- Role Selection Card -->
+        <section aria-labelledby="role-select-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-col gap-micro">
+            <div class="flex items-center justify-between gap-xs">
+              <h2 id="role-select-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Select demonstration account</h2>
+              <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-sm">Demo Auth</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Choose a role to enter the authorized demonstration workspace.</p>
+          </div>
+
+          <fieldset class="flex flex-col gap-sm" id="role-fieldset">
+            <legend class="sr-only">Demonstration Account Role</legend>
+
+            <!-- Rider Role -->
+            <label for="role-rider" data-role-card="rider" class="role-option cursor-pointer rounded-md border-2 border-primary bg-surface p-sm flex items-start gap-sm transition-colors duration-state-change ease-state-change">
+              <input type="radio" id="role-rider" name="demo-role" value="rider" data-target="../s02-rider-dashboard/RiderDashboard.html" checked class="mt-micro h-5 w-5 text-primary border-outline focus:ring-primary">
+              <div class="flex-1 flex flex-col gap-micro">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rider</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Aarav Mehta · Bengaluru</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Review recent trips, inspect UPI payment evidence, and resolve duplicate charges with AI.</p>
+              </div>
+            </label>
+
+            <!-- Support Agent Role -->
+            <label for="role-agent" data-role-card="agent" class="role-option cursor-pointer rounded-md border border-outline-variant bg-surface p-sm flex items-start gap-sm transition-colors duration-state-change ease-state-change hover:border-outline">
+              <input type="radio" id="role-agent" name="demo-role" value="agent" data-target="../s06-support-operations-dashboard/SupportOperationsDashboard.html" class="mt-micro h-5 w-5 text-primary border-outline focus:ring-primary">
+              <div class="flex-1 flex flex-col gap-micro">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Support Agent</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Priya Nair · Operations</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Triage financial and safety queues, inspect backend evidence, and record case dispositions.</p>
+              </div>
+            </label>
+
+            <!-- Administrator Role -->
+            <label for="role-admin" data-role-card="admin" class="role-option cursor-pointer rounded-md border border-outline-variant bg-surface p-sm flex items-start gap-sm transition-colors duration-state-change ease-state-change hover:border-outline">
+              <input type="radio" id="role-admin" name="demo-role" value="admin" data-target="../s06-support-operations-dashboard/SupportOperationsDashboard.html" class="mt-micro h-5 w-5 text-primary border-outline focus:ring-primary">
+              <div class="flex-1 flex flex-col gap-micro">
+                <div class="flex items-center justify-between gap-xs">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Administrator</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Vikram Rao · Governance</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Monitor queue SLAs, safety escalation timers, and backend-authorized refund controls.</p>
+              </div>
+            </label>
+          </fieldset>
+
+          <!-- Continue CTA -->
+          <div class="pt-xs flex flex-col gap-xs">
+            <a id="continue-demo-btn" href="../s02-rider-dashboard/RiderDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface-subtle">
+              <span data-design-text-token="label-lg">Continue to Demo</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <p id="selected-role-destination" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-center">Opens Rider workspace as Aarav Mehta</p>
+          </div>
+        </section>
+
+        <!-- Prototype & Simulated Data Disclosures -->
+        <aside aria-label="Prototype Disclosures" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="bg-surface-subtle rounded-lg border border-outline-variant p-md flex flex-col gap-xs">
+          <div class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary-text shrink-0 mt-micro" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-micro">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Independent Portfolio Prototype</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Uber AI Resolve is an independent design &amp; engineering prototype not affiliated with Uber Technologies, Inc.</p>
+            </div>
+          </div>
+          <div class="border-t border-outline-variant pt-xs flex items-start gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary-text shrink-0 mt-micro" aria-hidden="true">database</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">All riders, trips, UPI references, refunds, and safety timers use synthetic data and simulated transactions. No real money is transferred.</p>
+          </div>
+        </aside>
+
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer class="px-md py-md border-t border-outline-variant bg-surface flex items-center justify-between gap-xs">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Bengaluru Synthetic Dataset</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">v1.0 Demo</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const radios = document.querySelectorAll('input[name="demo-role"]');
+      const cards = document.querySelectorAll('.role-option');
+      const continueBtn = document.getElementById('continue-demo-btn');
+      const destinationHint = document.getElementById('selected-role-destination');
+
+      const hints = {
+        rider: 'Opens Rider workspace as Aarav Mehta',
+        agent: 'Opens Support Operations Dashboard as Priya Nair',
+        admin: 'Opens Support Operations Dashboard as Vikram Rao'
+      };
+
+      function updateSelection() {
+        const checked = document.querySelector('input[name="demo-role"]:checked');
+        if (!checked) return;
+
+        cards.forEach((card) => {
+          const isSelected = card.getAttribute('data-role-card') === checked.value;
+          card.classList.toggle('border-2', isSelected);
+          card.classList.toggle('border-primary', isSelected);
+          card.classList.toggle('border', !isSelected);
+          card.classList.toggle('border-outline-variant', !isSelected);
+        });
+
+        continueBtn.setAttribute('href', checked.getAttribute('data-target'));
+        destinationHint.textContent = hints[checked.value] || '';
+      }
+
+      radios.forEach((radio) => {
+        radio.addEventListener('change', updateSelection);
+      });
+    })();
+  </script>
+
+
+</body></html>

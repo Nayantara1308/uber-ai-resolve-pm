@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S06 Support Operations Dashboard — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Independent Prototype & Safety Disclosure Bar -->
+    <div class="bg-surface-subtle border-b border-outline-variant px-lg py-xs flex flex-wrap items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · Synthetic Indian rider &amp; trip data · Simulated transactions</span>
+        <span class="text-outline" aria-hidden="true">|</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Safety triage is simulated; no real emergency services have been contacted.</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S06</span>
+    </div>
+
+    <!-- Desktop Enterprise Shell -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- Left Navigation Sidebar -->
+      <aside aria-label="Operations Navigation" class="w-[248px] shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between p-md">
+        <div class="flex flex-col gap-lg">
+          <!-- Brand Header -->
+          <div class="flex items-center gap-sm px-xs">
+            <div class="w-xl h-xl rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">shield_with_heart</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Uber AI Resolve</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Support Operations</span>
+            </div>
+          </div>
+
+          <!-- Primary Queue Navigation -->
+          <nav class="flex flex-col gap-micro" aria-label="Queue Views">
+            <button type="button" data-nav-view="overview" class="nav-item w-full min-h-touch px-sm py-xs rounded-md bg-primary text-on-primary flex items-center justify-between gap-xs font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Overview</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">8</span>
+            </button>
+
+            <button type="button" data-nav-view="financial" class="nav-item w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center justify-between gap-xs font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-lg">Financial Queue</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-sm bg-ai-container text-on-ai-container tabular-nums">5</span>
+            </button>
+
+            <button type="button" data-nav-view="safety" class="nav-item w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center justify-between gap-xs font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">health_and_safety</span>
+                <span data-design-text-token="label-lg">Safety Queue</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-xs py-micro rounded-sm bg-critical-container text-on-critical-container tabular-nums">3</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Operator & Demo Switcher -->
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+          <div class="px-xs flex flex-col gap-micro">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Priya Nair</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Senior Support Agent · BLR Hub</span>
+          </div>
+          <a href="../s01-welcome-demo-login/WelcomeDemoLogin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm flex items-center justify-center gap-xs hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-sm">Switch Demo Role</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 p-lg flex flex-col gap-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-micro">
+            <h1 id="dashboard-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Support Operations Dashboard</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Monitor AI-triaged financial disputes and priority safety escalations across Indian metro zones.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-ai-container text-on-ai-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm">AI Triage Active · Backend Auth Required</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Summary KPI Cards -->
+        <section aria-label="Queue Summary Metrics" class="grid grid-cols-4 gap-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Open Cases</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary-text" aria-hidden="true">inbox</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">18</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">13 financial · 5 safety</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Awaiting Review</span>
+              <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">hourglass_top</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">6</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Pending human disposition</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Priority Safety Cases</span>
+              <span class="material-symbols-outlined text-[18px] text-critical" aria-hidden="true">warning</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-critical tabular-nums">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Simulated SLA timers active</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Resolved Cases</span>
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            </div>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">42</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Today · Simulated outcomes</span>
+          </article>
+        </section>
+
+        <!-- Separate Priority Safety Queue -->
+        <section id="priority-safety-section" aria-labelledby="safety-queue-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-xl h-xl rounded-sm bg-critical-container text-critical" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">health_and_safety</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 id="safety-queue-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priority Safety Queue</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Separated from financial disputes · Requires human acknowledgement · No automated financial resolution</p>
+              </div>
+            </div>
+            <span data-component-id="badge-critical" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-sm">Simulated 5m Ack Target</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-md">
+            <!-- Safety Card 1 -->
+            <a href="../s07-case-investigation/CaseInvestigation.html?case=UAR-84935" class="rounded-md border border-outline-variant bg-surface p-sm flex flex-col gap-xs hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">#UAR-84935</span>
+                <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Ack in 01:42</span>
+                </span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya Deshmukh · Pune</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Unsafe driving report · Hinjewadi Phase 2</span>
+              </div>
+              <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-critical">Critical · Unacknowledged</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">Investigate →</span>
+              </div>
+            </a>
+
+            <!-- Safety Card 2 -->
+            <a href="../s07-case-investigation/CaseInvestigation.html?case=UAR-84931" class="rounded-md border border-outline-variant bg-surface p-sm flex flex-col gap-xs hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">#UAR-84931</span>
+                <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Ack in 03:15</span>
+                </span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rohan Kulkarni · Mumbai</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Route deviation concern · Bandra Kurla Complex</span>
+              </div>
+              <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">High · Escalated</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">Investigate →</span>
+              </div>
+            </a>
+
+            <!-- Safety Card 3 -->
+            <a href="../s07-case-investigation/CaseInvestigation.html?case=UAR-84918" class="rounded-md border border-outline-variant bg-surface p-sm flex flex-col gap-xs hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">#UAR-84918</span>
+                <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-sm">Ack&#39;d 02:10</span>
+                </span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Meera Krishnan · Chennai</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Driver conduct review · Guindy to T. Nagar</span>
+              </div>
+              <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">High · In Review</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">Investigate →</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Case Management Table & Filters -->
+        <section aria-labelledby="case-table-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <h2 id="case-table-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Case Management Queue</h2>
+
+            <!-- Search & Filters -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-secondary-text absolute left-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="case-search" type="search" placeholder="Search case ID or rider..." aria-label="Search cases by ID or customer" class="min-h-touch pl-2xl pr-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:ring-primary w-[240px]">
+              </div>
+
+              <select id="filter-category" aria-label="Filter by complaint category" class="min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="all">All Categories</option>
+                <option value="financial">Financial Dispute</option>
+                <option value="safety">Safety Complaint</option>
+              </select>
+
+              <select id="filter-priority" aria-label="Filter by priority" class="min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="all">All Priorities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+
+              <select id="filter-status" aria-label="Filter by status" class="min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="all">All Statuses</option>
+                <option value="awaiting">Awaiting Review</option>
+                <option value="open">Open</option>
+                <option value="escalated">Escalated</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto border border-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Case ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Customer</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Complaint Category</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Priority</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Status</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text">Assigned Agent</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-secondary-text text-right">Elapsed Time</th>
+                </tr>
+              </thead>
+              <tbody id="case-table-body" class="divide-y divide-outline-variant bg-surface">
+
+                <!-- Row 1: Canonical Case #UAR-84920 -->
+                <tr data-category="financial" data-priority="high" data-status="awaiting" data-href="../s07-case-investigation/CaseInvestigation.html" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84920</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Aarav Mehta</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Bengaluru · TRIP-BLR-9042</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">payments</span>
+                      <span data-design-text-token="label-sm">Financial · Duplicate UPI (₹342)</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">High</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Awaiting Review</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-on-surface">Priya Nair</td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text text-right tabular-nums">12m</td>
+                </tr>
+
+                <!-- Row 2: Safety Case #UAR-84935 -->
+                <tr data-category="safety" data-priority="critical" data-status="escalated" data-href="../s07-case-investigation/CaseInvestigation.html?case=UAR-84935" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84935</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya Deshmukh</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Pune · TRIP-PNQ-4418</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">health_and_safety</span>
+                      <span data-design-text-token="label-sm">Safety · Unsafe Driving</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-critical">Critical</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Escalated</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text">Unassigned</td>
+                  <td class="px-md py-sm font-body text-body-md text-critical text-right tabular-nums">03m</td>
+                </tr>
+
+                <!-- Row 3: Financial Case #UAR-84919 -->
+                <tr data-category="financial" data-priority="medium" data-status="open" data-href="../s07-case-investigation/CaseInvestigation.html" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84919</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Siddharth Verma</span>
+                      <td-sub class="hidden"></td-sub>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Delhi NCR · TRIP-DEL-7721</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">payments</span>
+                      <span data-design-text-token="label-sm">Financial · Cancellation Fee (₹75)</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Medium</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Open</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-on-surface">Karthik Iyer</td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text text-right tabular-nums">19m</td>
+                </tr>
+
+                <!-- Row 4: Safety Case #UAR-84931 -->
+                <tr data-category="safety" data-priority="high" data-status="escalated" data-href="../s07-case-investigation/CaseInvestigation.html?case=UAR-84935" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84931</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rohan Kulkarni</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Mumbai · TRIP-BOM-3109</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">health_and_safety</span>
+                      <span data-design-text-token="label-sm">Safety · Route Deviation</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">High</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Escalated</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-on-surface">Priya Nair</td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text text-right tabular-nums">04m</td>
+                </tr>
+
+                <!-- Row 5: Financial Case #UAR-84912 -->
+                <tr data-category="financial" data-priority="medium" data-status="awaiting" data-href="../s07-case-investigation/CaseInvestigation.html" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84912</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Divya Reddy</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Hyderabad · TRIP-HYD-5590</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">payments</span>
+                      <span data-design-text-token="label-sm">Financial · Toll Adjustment (₹120)</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Medium</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Awaiting Review</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-on-surface">Neha Sharma</td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text text-right tabular-nums">28m</td>
+                </tr>
+
+                <!-- Row 6: Financial Case #UAR-84898 (Resolved) -->
+                <tr data-category="financial" data-priority="low" data-status="resolved" data-href="../s07-case-investigation/CaseInvestigation.html" tabindex="0" role="link" class="case-row cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-md py-sm font-label text-label-sm text-on-surface tabular-nums">#UAR-84898</td>
+                  <td class="px-md py-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Arjun Chatterjee</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Kolkata · TRIP-CCU-1804</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">payments</span>
+                      <span data-design-text-token="label-sm">Financial · Promo Code Credit (₹85)</span>
+                    </span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Low</span>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Resolved</span>
+                  </td>
+                  <td class="px-md py-sm font-body text-body-md text-on-surface">Karthik Iyer</td>
+                  <td class="px-md py-sm font-body text-body-md text-secondary-text text-right tabular-nums">41m</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('case-search');
+      const categorySelect = document.getElementById('filter-category');
+      const prioritySelect = document.getElementById('filter-priority');
+      const statusSelect = document.getElementById('filter-status');
+      const rows = document.querySelectorAll('.case-row');
+      const navButtons = document.querySelectorAll('.nav-item');
+      const safetySection = document.getElementById('priority-safety-section');
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const cat = categorySelect.value;
+        const prio = prioritySelect.value;
+        const stat = statusSelect.value;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const matchSearch = !query || text.includes(query);
+          const matchCat = cat === 'all' || row.getAttribute('data-category') === cat;
+          const matchPrio = prio === 'all' || row.getAttribute('data-priority') === prio;
+          const matchStat = stat === 'all' || row.getAttribute('data-status') === stat;
+          row.hidden = !(matchSearch && matchCat && matchPrio && matchStat);
+        });
+      }
+
+      [searchInput, categorySelect, prioritySelect, statusSelect].forEach((el) => {
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const view = btn.getAttribute('data-nav-view');
+          navButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-secondary-text', !active);
+          });
+
+          if (view === 'financial') {
+            categorySelect.value = 'financial';
+            safetySection.hidden = true;
+          } else if (view === 'safety') {
+            categorySelect.value = 'safety';
+            safetySection.hidden = false;
+          } else {
+            categorySelect.value = 'all';
+            safetySection.hidden = false;
+          }
+          applyFilters();
+        });
+      });
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          window.location.href = row.getAttribute('data-href');
+        });
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.location.href = row.getAttribute('data-href');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

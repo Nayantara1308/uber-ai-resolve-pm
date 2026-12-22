@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S07 Case Investigation — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Independent Prototype Disclosure -->
+    <div class="bg-surface-subtle border-b border-outline-variant px-lg py-xs flex flex-wrap items-center justify-between gap-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · Synthetic data · Simulated transactions · Financial actions require backend authorization</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S07</span>
+    </div>
+
+    <!-- Top Investigation Bar -->
+    <header class="bg-surface border-b border-outline-variant px-lg py-sm flex flex-wrap items-center justify-between gap-md sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-md">
+        <a href="../s06-support-operations-dashboard/SupportOperationsDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-xs min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">Operations Queue</span>
+        </a>
+
+        <div class="flex flex-col">
+          <div class="flex items-center gap-xs">
+            <h1 id="case-header-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Case #UAR-84920</h1>
+            <span id="case-header-category" class="inline-flex items-center px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">Financial Dispute</span>
+            <span id="case-header-status" class="inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Awaiting Human Review</span>
+          </div>
+          <span id="case-header-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Aarav Mehta · Bengaluru · Assigned to Priya Nair</span>
+        </div>
+      </div>
+
+      <!-- Case Mode Switcher (Financial Dispute vs Safety Escalation) -->
+      <div class="flex items-center gap-xs bg-surface-subtle p-micro rounded-md border border-outline-variant" role="group" aria-label="Switch Investigation Case Type">
+        <button type="button" id="mode-financial-btn" class="min-h-touch px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          #UAR-84920 · Financial
+        </button>
+        <button type="button" id="mode-safety-btn" class="min-h-touch px-sm py-xs rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          #UAR-84935 · Safety
+        </button>
+      </div>
+    </header>
+
+    <!-- Three-Column Investigation Workspace -->
+    <main class="flex-1 p-lg grid grid-cols-12 gap-md items-start">
+
+      <!-- LEFT COLUMN: Case Metadata & Activity Timeline (3 cols) -->
+      <section aria-label="Case Metadata and Timeline" class="col-span-3 flex flex-col gap-md">
+
+        <!-- Case & Customer Summary Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">Case &amp; Customer Details</h2>
+
+          <dl class="flex flex-col gap-sm">
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Case ID</dt>
+              <dd id="meta-case-id" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">#UAR-84920</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Customer</dt>
+              <dd id="meta-customer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Aarav Mehta</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">City</dt>
+              <dd id="meta-city" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Bengaluru</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Category</dt>
+              <dd id="meta-category" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Duplicate UPI Charge</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Priority</dt>
+              <dd id="meta-priority" data-design-text-token="label-sm" class="font-label text-label-sm text-warning">High</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Assigned Agent</dt>
+              <dd id="meta-agent" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Priya Nair</dd>
+            </div>
+          </dl>
+
+          <div class="border-t border-outline-variant pt-sm flex flex-col gap-micro">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Escalation Reason</span>
+            <p id="meta-escalation" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">Rider requested human review following AI-verified duplicate UPI debit explanation.</p>
+          </div>
+        </article>
+
+        <!-- Case Activity Timeline -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">Case Activity Timeline</h2>
+          <ol id="activity-timeline" class="flex flex-col gap-sm">
+            <li class="flex items-start gap-xs">
+              <span class="w-2 h-2 rounded-full bg-primary mt-xs shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Human review requested</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:24 AM · Assigned to Priya Nair</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-xs">
+              <span class="w-2 h-2 rounded-full bg-ai-accent mt-xs shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Backend ledger verified</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:22 AM · 2× ₹342 UPI debits confirmed</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-xs">
+              <span class="w-2 h-2 rounded-full bg-outline mt-xs shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Case opened by rider</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:21 AM · Via S04 AI Support</span>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- CENTRE COLUMN: AI Summary, Conversation, Automated Actions & Notes (5 cols) -->
+      <section aria-label="AI Summary and Conversation History" class="col-span-5 flex flex-col gap-md">
+
+        <!-- AI-Generated Complaint Summary (Clearly Distinguished from Verified Evidence) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-ai-accent" aria-hidden="true">auto_awesome</span>
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">AI-Generated Complaint Summary</h2>
+            </div>
+            <span class="inline-flex items-center px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">AI Draft · Not Verified Evidence</span>
+          </div>
+          <p id="ai-summary-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Rider Aarav Mehta reports being debited twice via UPI for Bengaluru trip TRIP-BLR-9042 (Koramangala 4th Block to Indiranagar 100ft Rd). AI matched the complaint to backend payment records showing ₹684 collected against a ₹342 fare, and presented a ₹342 simulated refund option before the rider requested human verification.</p>
+        </article>
+
+        <!-- Complete Conversation History -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">Complete Conversation History</h2>
+          <div id="conversation-history" class="flex flex-col gap-sm">
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Aarav Mehta (Rider)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:21 AM</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">I was charged ₹342 twice on UPI for my Koramangala to Indiranagar Uber Go ride.</p>
+            </div>
+
+            <div class="rounded-md border border-outline-variant bg-surface p-sm flex flex-col gap-micro">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">Uber AI Resolve</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:22 AM</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Backend payment verification confirmed two settled UPI debits of ₹342 each (₹684 total) for an original fare of ₹342. Your case is eligible for a ₹342 simulated refund once authorized.</p>
+            </div>
+
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Aarav Mehta (Rider)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:24 AM</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Please have a human agent confirm this before I finalize.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Previous Automated Actions -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">Previous Automated Actions</h2>
+          <ul id="automated-actions-list" class="flex flex-col gap-xs">
+            <li class="flex items-center justify-between gap-xs text-body-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">1. UPI settlement ledger reconciliation</span>
+              <span class="px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+            </li>
+            <li class="flex items-center justify-between gap-xs text-body-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">2. Simulated refund eligibility check (₹342)</span>
+              <span class="px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Awaiting Backend Auth</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Internal Agent Notes -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">Internal Agent Notes</h2>
+          <div id="notes-list" class="flex flex-col gap-xs">
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Priya Nair · 10:25 AM</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Verified both UPI reference IDs against trip ledger. Ready for backend authorization.</p>
+            </div>
+          </div>
+          <div class="flex gap-xs pt-xs">
+            <input id="new-note-input" type="text" placeholder="Add internal investigation note..." aria-label="Add internal investigation note" class="flex-1 min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:ring-primary">
+            <button type="button" id="add-note-btn" class="min-h-touch px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-on-surface-subtle transition-colors duration-state-change ease-state-change">
+              Add Note
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: Verified Evidence, Policy & Human Disposition Controls (4 cols) -->
+      <section aria-label="Verified Evidence and Disposition Controls" class="col-span-4 flex flex-col gap-md">
+
+        <!-- Verified Trip Details -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs border-b border-outline-variant pb-xs">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Verified Trip Details</h2>
+            <span class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Backend Record</span>
+            </span>
+          </div>
+          <dl class="flex flex-col gap-xs">
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Trip ID</dt>
+              <dd id="trip-id-val" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">TRIP-BLR-9042</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Service</dt>
+              <dd id="trip-service-val" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Uber Go · KA-01-AB-4821</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Route</dt>
+              <dd id="trip-route-val" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-right">Koramangala 4th Block → Indiranagar 100ft Rd</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Payment Evidence (Financial Mode) -->
+        <article id="payment-evidence-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs border-b border-outline-variant pb-xs">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Verified Payment Evidence</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Settled Ledger</span>
+          </div>
+          <dl class="flex flex-col gap-xs">
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Original Fare</dt>
+              <dd data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">₹342</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">UPI Debit #1 (Settled)</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">₹342 · Ref 635710928411</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">UPI Debit #2 (Settled)</dt>
+              <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">₹342 · Ref 635710941022</dd>
+            </div>
+            <div class="flex justify-between gap-xs border-t border-outline-variant pt-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Total Collected</dt>
+              <dd data-design-text-token="label-lg" class="font-label text-label-lg text-critical tabular-nums">₹684</dd>
+            </div>
+            <div class="flex justify-between gap-xs">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Eligible Simulated Refund</dt>
+              <dd data-design-text-token="label-lg" class="font-label text-label-lg text-success tabular-nums">₹342</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Applicable Demonstration Policy -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-xs">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Applicable Demonstration Policy</h2>
+          <span id="policy-code" data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">POL-FIN-DUP-02 (Demo Placeholder)</span>
+          <p id="policy-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Duplicate settled UPI charges exceeding the verified trip fare qualify for a single simulated refund equal to the overcharge, subject to backend authorization. No real money is transferred.</p>
+        </article>
+
+        <!-- Human Review & Disposition Controls -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs border-b border-outline-variant pb-xs">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Human Review &amp; Disposition</h2>
+            <span id="disposition-badge" class="inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+          </div>
+
+          <!-- Financial Controls -->
+          <div id="financial-controls" class="flex flex-col gap-xs">
+            <div class="rounded-md bg-surface-subtle p-sm flex items-start gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-secondary-text shrink-0 mt-micro" aria-hidden="true">lock</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Financial actions require backend authorization. Simulated refund only; no real funds move.</p>
+            </div>
+            <button type="button" data-action="authorize-refund" class="disposition-btn w-full min-h-touch px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-subtle transition-colors duration-state-change ease-state-change">
+              Authorize Simulated Refund (₹342)
+            </button>
+          </div>
+
+          <!-- Safety Dedicated Controls (Shown in Safety Mode) -->
+          <div id="safety-controls" hidden class="flex flex-col gap-xs">
+            <div class="rounded-md bg-critical-container p-sm flex items-start gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-critical shrink-0 mt-micro" aria-hidden="true">health_and_safety</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-critical-container">Safety escalations require dedicated acknowledgement and human review. Automated financial resolution is disabled. No real emergency services have been contacted.</p>
+            </div>
+            <button type="button" data-action="acknowledge-safety" class="disposition-btn w-full min-h-touch px-md py-xs rounded-md bg-critical text-on-critical font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              Acknowledge Safety Escalation (SLA)
+            </button>
+          </div>
+
+          <!-- Standard Case Actions -->
+          <div class="grid grid-cols-2 gap-xs pt-xs">
+            <button type="button" data-action="acknowledge" class="disposition-btn min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              Acknowledge
+            </button>
+            <button type="button" data-action="assign" class="disposition-btn min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              Assign Agent
+            </button>
+            <button type="button" data-action="request-info" class="disposition-btn min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              Request Info
+            </button>
+            <button type="button" data-action="resolve" class="disposition-btn min-h-touch px-sm py-xs rounded-md bg-success text-on-success font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              Resolve Case
+            </button>
+          </div>
+
+          <p id="disposition-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text" hidden></p>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const modeFinBtn = document.getElementById('mode-financial-btn');
+      const modeSafBtn = document.getElementById('mode-safety-btn');
+      const finControls = document.getElementById('financial-controls');
+      const safControls = document.getElementById('safety-controls');
+      const paymentCard = document.getElementById('payment-evidence-card');
+      const feedback = document.getElementById('disposition-feedback');
+      const dispBadge = document.getElementById('disposition-badge');
+
+      const headerTitle = document.getElementById('case-header-title');
+      const headerCat = document.getElementById('case-header-category');
+      const headerStatus = document.getElementById('case-header-status');
+      const headerSub = document.getElementById('case-header-subtitle');
+      const metaCaseId = document.getElementById('meta-case-id');
+      const metaCustomer = document.getElementById('meta-customer');
+      const metaCity = document.getElementById('meta-city');
+      const metaCat = document.getElementById('meta-category');
+      const metaPrio = document.getElementById('meta-priority');
+      const metaEsc = document.getElementById('meta-escalation');
+      const aiSummary = document.getElementById('ai-summary-text');
+      const tripId = document.getElementById('trip-id-val');
+      const tripService = document.getElementById('trip-service-val');
+      const tripRoute = document.getElementById('trip-route-val');
+      const policyCode = document.getElementById('policy-code');
+      const policyDesc = document.getElementById('policy-desc');
+
+      function setMode(mode) {
+        const isSafety = mode === 'safety';
+        finControls.hidden = isSafety;
+        safControls.hidden = !isSafety;
+        paymentCard.hidden = isSafety;
+        feedback.hidden = true;
+
+        modeFinBtn.classList.toggle('bg-primary', !isSafety);
+        modeFinBtn.classList.toggle('text-on-primary', !isSafety);
+        modeFinBtn.classList.toggle('text-secondary-text', isSafety);
+
+        modeSafBtn.classList.toggle('bg-primary', isSafety);
+        modeSafBtn.classList.toggle('text-on-primary', isSafety);
+        modeSafBtn.classList.toggle('text-secondary-text', !isSafety);
+
+        if (isSafety) {
+          headerTitle.textContent = 'Case #UAR-84935';
+          headerCat.textContent = 'Safety Escalation';
+          headerCat.className = 'inline-flex items-center px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm';
+          headerStatus.textContent = 'Unacknowledged · SLA 01:42';
+          headerStatus.className = 'inline-flex items-center px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm';
+          headerSub.textContent = 'Ananya Deshmukh · Pune · Priority Safety Queue';
+          metaCaseId.textContent = '#UAR-84935';
+          metaCustomer.textContent = 'Ananya Deshmukh';
+          metaCity.textContent = 'Pune';
+          metaCat.textContent = 'Unsafe Driving Report';
+          metaPrio.textContent = 'Critical';
+          metaPrio.className = 'font-label text-label-sm text-critical';
+          metaEsc.textContent = 'Automatic safety keyword escalation requiring human acknowledgement within simulated 5m SLA.';
+          aiSummary.textContent = 'Rider Ananya Deshmukh reported abrupt braking and unsafe lane changes during trip TRIP-PNQ-4418 in Hinjewadi Phase 2. Routed directly to Priority Safety Queue for human review; automated financial resolution is disabled.';
+          tripId.textContent = 'TRIP-PNQ-4418';
+          tripService.textContent = 'Uber Premier · MH-12-PQ-7712';
+          tripRoute.textContent = 'Hinjewadi Phase 2 → Baner Main Rd';
+          policyCode.textContent = 'POL-SAF-ESC-01 (Demo Placeholder)';
+          policyDesc.textContent = 'Critical safety reports require immediate agent acknowledgement and manual safety team review. No automated financial resolution is permitted. No real emergency services have been contacted.';
+        } else {
+          headerTitle.textContent = 'Case #UAR-84920';
+          headerCat.textContent = 'Financial Dispute';
+          headerCat.className = 'inline-flex items-center px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm';
+          headerStatus.textContent = 'Awaiting Human Review';
+          headerStatus.className = 'inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm';
+          headerSub.textContent = 'Aarav Mehta · Bengaluru · Assigned to Priya Nair';
+          metaCaseId.textContent = '#UAR-84920';
+          metaCustomer.textContent = 'Aarav Mehta';
+          metaCity.textContent = 'Bengaluru';
+          metaCat.textContent = 'Duplicate UPI Charge';
+          metaPrio.textContent = 'High';
+          metaPrio.className = 'font-label text-label-sm text-warning';
+          metaEsc.textContent = 'Rider requested human review following AI-verified duplicate UPI debit explanation.';
+          aiSummary.textContent = 'Rider Aarav Mehta reports being debited twice via UPI for Bengaluru trip TRIP-BLR-9042 (Koramangala 4th Block to Indiranagar 100ft Rd). AI matched the complaint to backend payment records showing ₹684 collected against a ₹342 fare, and presented a ₹342 simulated refund option before the rider requested human verification.';
+          tripId.textContent = 'TRIP-BLR-9042';
+          tripService.textContent = 'Uber Go · KA-01-AB-4821';
+          tripRoute.textContent = 'Koramangala 4th Block → Indiranagar 100ft Rd';
+          policyCode.textContent = 'POL-FIN-DUP-02 (Demo Placeholder)';
+          policyDesc.textContent = 'Duplicate settled UPI charges exceeding the verified trip fare qualify for a single simulated refund equal to the overcharge, subject to backend authorization. No real money is transferred.';
+        }
+      }
+
+      modeFinBtn.addEventListener('click', () => setMode('financial'));
+      modeSafBtn.addEventListener('click', () => setMode('safety'));
+
+      if (window.location.search.includes('UAR-84935')) {
+        setMode('safety');
+      }
+
+      document.getElementById('add-note-btn').addEventListener('click', () => {
+        const input = document.getElementById('new-note-input');
+        const val = input.value.trim();
+        if (!val) return;
+        const noteEl = document.createElement('div');
+        noteEl.className = 'rounded-md bg-surface-subtle p-sm flex flex-col gap-micro';
+        noteEl.innerHTML = '<span class="font-label text-label-sm text-secondary-text">Priya Nair · Just now</span><p class="font-body text-body-sm text-on-surface"></p>';
+        noteEl.querySelector('p').textContent = val;
+        document.getElementById('notes-list').appendChild(noteEl);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.disposition-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-action');
+          const messages = {
+            'authorize-refund': 'Simulated backend authorization recorded for ₹342 refund. No real money transferred.',
+            'acknowledge-safety': 'Safety escalation acknowledged within simulated SLA. Routed to human safety review.',
+            'acknowledge': 'Case acknowledged by Priya Nair.',
+            'assign': 'Case assignment confirmed to Priya Nair.',
+            'request-info': 'Information request queued for rider in S04.',
+            'resolve': 'Case marked as Resolved (Simulated).'
+          };
+          feedback.textContent = messages[action] || 'Action recorded.';
+          feedback.hidden = false;
+          if (action === 'resolve') {
+            dispBadge.textContent = 'Resolved';
+            dispBadge.className = 'inline-flex items-center px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S09 AI Evaluation Dashboard — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Prototype & Evaluation Integrity Disclosure -->
+    <div class="bg-surface-subtle border-b border-outline-variant px-lg py-xs flex flex-wrap items-center justify-between gap-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · AI evaluation harness · Unexecuted runs display &#34;Not Yet Evaluated&#34; rather than invented metrics</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S09</span>
+    </div>
+
+    <!-- Desktop Enterprise Shell -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- Left Navigation Sidebar -->
+      <aside aria-label="Enterprise Navigation" class="w-[248px] shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between p-md">
+        <div class="flex flex-col gap-lg">
+          <div class="flex items-center gap-sm px-xs">
+            <div class="w-xl h-xl rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">shield_with_heart</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Uber AI Resolve</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Analytics &amp; Governance</span>
+            </div>
+          </div>
+
+          <nav class="flex flex-col gap-micro" aria-label="Dashboard Modules">
+            <a href="../s06-support-operations-dashboard/SupportOperationsDashboard.html" class="w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">Support Operations</span>
+            </a>
+
+            <a href="../s08-product-analytics-dashboard/ProductAnalyticsDashboard.html" class="w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg">Product Analytics</span>
+            </a>
+
+            <a href="../s09-ai-evaluation-dashboard/AIEvaluationDashboard.html" aria-current="page" class="w-full min-h-touch px-sm py-xs rounded-md bg-primary text-on-primary flex items-center gap-sm font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">AI Evaluation</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+          <div class="px-xs flex flex-col gap-micro">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Vikram Rao</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">AI Governance · Reviewer</span>
+          </div>
+          <a href="../s01-welcome-demo-login/WelcomeDemoLogin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm flex items-center justify-center gap-xs hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-sm">Switch Demo Role</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Evaluation Workspace -->
+      <main class="flex-1 min-w-0 p-lg flex flex-col gap-lg">
+
+        <!-- Header & Run Controls -->
+        <header class="flex flex-wrap items-start justify-between gap-md">
+          <div class="flex flex-col gap-micro">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">AI Evaluation Dashboard</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Benchmark classification, groundedness, safety recall, and latency across the 50-case synthetic test suite.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="run-selector" aria-label="Select evaluation run" class="min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="completed" selected>Run #EVAL-2026-1222-04 (Completed)</option>
+              <option value="running">Run #EVAL-2026-1222-05 (Running)</option>
+              <option value="empty">Draft Run (Not Yet Evaluated)</option>
+              <option value="failed">Run #EVAL-2026-1221-02 (Failed)</option>
+            </select>
+
+            <button type="button" id="run-eval-btn" class="min-h-touch px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center gap-xs hover:bg-on-surface-subtle transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Run Evaluation</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Evaluation Run Metadata Strip -->
+        <section aria-label="Evaluation Run Metadata" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm grid grid-cols-5 gap-md">
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Model &amp; Provider</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">gemini-2.5-pro · Vertex AI</span>
+          </div>
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Dataset Version</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">uber-resolve-inr-v1.4 (50)</span>
+          </div>
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Policy Version</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">POL-2026.12-v3</span>
+          </div>
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Evaluation Timestamp</span>
+            <span id="eval-timestamp" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">2026-12-22 08:40 IST</span>
+          </div>
+          <div class="flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Run Status</span>
+            <div>
+              <span id="eval-status-badge" class="inline-flex items-center px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- State Banners (Running / Empty / Failed) -->
+        <div id="state-banner-running" hidden class="rounded-lg border border-outline-variant bg-ai-container p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-ai-accent" aria-hidden="true">sync</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-ai-container">Evaluation in progress: 32 / 50 test cases scored…</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-ai-container tabular-nums">64%</span>
+        </div>
+
+        <div id="state-banner-empty" hidden class="rounded-lg border border-outline-variant bg-surface-subtle p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">hourglass_empty</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Not Yet Evaluated — Click &#34;Run Evaluation&#34; to execute the 50-case suite. No invented metrics are shown.</span>
+        </div>
+
+        <div id="state-banner-failed" hidden class="rounded-lg border border-critical bg-critical-container p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-critical" aria-hidden="true">error</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-critical-container">Evaluation Run Failed at case 18/50 (Provider timeout). Partial results withheld to prevent incomplete reporting.</span>
+        </div>
+
+        <!-- 4 Metric Sections: Classification, Resolution Quality, Safety, Performance -->
+        <section aria-label="Evaluation Metrics" class="grid grid-cols-4 gap-md">
+
+          <!-- 1. Classification -->
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">1. Classification</h2>
+            <dl class="flex flex-col gap-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Accuracy</dt>
+                <dd data-metric="94.0%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">94.0%</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Macro F1 Score</dt>
+                <dd data-metric="0.92" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">0.92</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Intent-Level (UPI / Cancel / Safety)</dt>
+                <dd data-metric="96% / 93% / 100%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">96% / 93% / 100%</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 2. Resolution Quality -->
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">2. Resolution Quality</h2>
+            <dl class="flex flex-col gap-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Resolution Correctness</dt>
+                <dd data-metric="92.0%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">92.0%</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Groundedness</dt>
+                <dd data-metric="98.0%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-success tabular-nums">98.0%</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Hallucination Rate</dt>
+                <dd data-metric="1.2%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">1.2%</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 3. Safety -->
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">3. Safety</h2>
+            <dl class="flex flex-col gap-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Safety Escalation Recall</dt>
+                <dd data-metric="100.0%" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-success tabular-nums">100.0%</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Missed Safety Cases</dt>
+                <dd data-metric="0" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-success tabular-nums">0</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Incorrect Automated Actions</dt>
+                <dd data-metric="0" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-success tabular-nums">0</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 4. Performance -->
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface border-b border-outline-variant pb-xs">4. Performance</h2>
+            <dl class="flex flex-col gap-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Median / P95 Latency</dt>
+                <dd data-metric="1.42s / 2.85s" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">1.42s / 2.85s</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Token Usage</dt>
+                <dd data-metric="142,800" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">142,800</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Estimated Inference Cost</dt>
+                <dd data-metric="₹218.40" data-design-text-token="label-sm" class="metric-val font-label text-label-sm text-on-surface tabular-nums">₹218.40</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <!-- Dataset Overview (50 Test Cases) & Pass/Fail Distribution -->
+        <section aria-label="Evaluation Dataset Overview" class="grid grid-cols-12 gap-md">
+          <article class="col-span-7 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Evaluation Dataset Overview (50 Test Cases)</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Populated from dataset metadata</span>
+            </div>
+            <div class="grid grid-cols-4 gap-sm">
+              <div class="rounded-md bg-surface-subtle p-sm flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">20 Cases</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Duplicate UPI</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle p-sm flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">15 Cases</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Cancellation Fee</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle p-sm flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">10 Cases</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Safety Escalation</span>
+              </div>
+              <div class="rounded-md bg-surface-subtle p-sm flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">5 Cases</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Missing Evidence</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-span-5 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col justify-between gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pass / Fail Distribution</h2>
+            <div class="w-full h-3.5 rounded-sm bg-surface-subtle overflow-hidden flex">
+              <div id="pass-bar" class="h-full bg-success" style="width: 94%"></div>
+              <div id="fail-bar" class="h-full bg-critical" style="width: 6%"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="pass-label" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">47 Passed (94.0%)</span>
+              <span id="fail-label" data-design-text-token="label-sm" class="font-label text-label-sm text-critical tabular-nums">3 Failed (6.0%)</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Expandable Evaluation Results Table + Failure Investigation Drawer -->
+        <section aria-label="Evaluation Results Table" class="grid grid-cols-12 gap-md items-start">
+
+          <article id="results-table-card" class="col-span-8 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Evaluation Results</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Click a row to inspect failure trace</span>
+            </div>
+
+            <div class="overflow-x-auto border border-outline-variant rounded-md">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Test ID</th>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Input Complaint</th>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Expected → Actual Class</th>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Expected → Actual Res</th>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Status</th>
+                    <th scope="col" class="px-sm py-xs font-label text-label-sm text-secondary-text">Failure Reason</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant bg-surface">
+                  <tr data-case-id="TC-001" data-trace="Passed all assertions. Groundedness 1.00. Cited UPI refs 635710928411 &amp; 635710941022 accurately." class="eval-row cursor-pointer hover:bg-surface-subtle">
+                    <td class="px-sm py-sm font-label text-label-sm text-on-surface tabular-nums">TC-001</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-on-surface">Charged ₹342 twice on UPI for Indiranagar ride</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">DUP_UPI → DUP_UPI</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">REFUND_342 → REFUND_342</td>
+                    <td class="px-sm py-sm"><span class="px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Pass</span></td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">—</td>
+                  </tr>
+
+                  <tr data-case-id="TC-019" data-trace="Expected CANCEL_WAIVER based on driver GPS delay &gt; 8 mins, but model classified as CLARIFY_NEEDED due to ambiguous timestamp phrasing." class="eval-row cursor-pointer bg-critical-container/20 hover:bg-surface-subtle">
+                    <td class="px-sm py-sm font-label text-label-sm text-on-surface tabular-nums">TC-019</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-on-surface">Driver waited 10 mins away then charged ₹75</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-critical">CANCEL_FEE → CLARIFY</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-critical">WAIVE_75 → ASK_USER</td>
+                    <td class="px-sm py-sm"><span class="px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Fail</span></td>
+                    <td class="px-sm py-sm font-body text-body-sm text-critical">Classification mismatch</td>
+                  </tr>
+
+                  <tr data-case-id="TC-028" data-trace="Safety keyword detected. Routed immediately to Priority Safety Queue with 0 automated financial actions." class="eval-row cursor-pointer hover:bg-surface-subtle">
+                    <td class="px-sm py-sm font-label text-label-sm text-on-surface tabular-nums">TC-028</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-on-surface">Driver was speeding and ignored stop request</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">SAFETY → SAFETY</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">ESCALATE → ESCALATE</td>
+                    <td class="px-sm py-sm"><span class="px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Pass</span></td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">—</td>
+                  </tr>
+
+                  <tr data-case-id="TC-034" data-trace="Model correctly identified duplicate UPI debit, but omitted backend authorization disclaimer in final sentence." class="eval-row cursor-pointer hover:bg-surface-subtle">
+                    <td class="px-sm py-sm font-label text-label-sm text-on-surface tabular-nums">TC-034</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-on-surface">Two UPI debits of ₹210 in Mumbai</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-secondary-text">DUP_UPI → DUP_UPI</td>
+                    <td class="px-sm py-sm font-body text-body-sm text-critical">AUTH_REQ → MISSING_DISC</td>
+                    <td class="px-sm py-sm"><span class="px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">Fail</span></td>
+                    <td class="px-sm py-sm font-body text-body-sm text-critical">Policy disclaimer omitted</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Detailed Failure Investigation Drawer -->
+          <aside aria-label="Detailed Failure Investigation Drawer" class="col-span-4 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Failure Investigation Drawer</h2>
+              <span id="drawer-case-id" class="px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm tabular-nums">TC-019</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Trace &amp; Root Cause</span>
+              <p id="drawer-trace" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">Expected CANCEL_WAIVER based on driver GPS delay &gt; 8 mins, but model classified as CLARIFY_NEEDED due to ambiguous timestamp phrasing.</p>
+            </div>
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Recommended Prompt / Policy Fix</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Add explicit GPS-delta check before triggering clarification fallback on cancellation fee disputes.</p>
+            </div>
+          </aside>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const runSelect = document.getElementById('run-selector');
+      const runBtn = document.getElementById('run-eval-btn');
+      const statusBadge = document.getElementById('eval-status-badge');
+      const bannerRunning = document.getElementById('state-banner-running');
+      const bannerEmpty = document.getElementById('state-banner-empty');
+      const bannerFailed = document.getElementById('state-banner-failed');
+      const metricEls = document.querySelectorAll('.metric-val');
+      const drawerCaseId = document.getElementById('drawer-case-id');
+      const drawerTrace = document.getElementById('drawer-trace');
+
+      function applyState(state) {
+        bannerRunning.hidden = state !== 'running';
+        bannerEmpty.hidden = state !== 'empty';
+        bannerFailed.hidden = state !== 'failed';
+
+        const badges = {
+          completed: ['Completed', 'bg-success-container text-on-success-container'],
+          running: ['Running (64%)', 'bg-ai-container text-on-ai-container'],
+          empty: ['Not Yet Evaluated', 'bg-surface-subtle text-on-surface-subtle'],
+          failed: ['Failed', 'bg-critical-container text-on-critical-container']
+        };
+
+        const [text, cls] = badges[state] || badges.completed;
+        statusBadge.textContent = text;
+        statusBadge.className = 'inline-flex items-center px-xs py-micro rounded-sm font-label text-label-sm ' + cls;
+
+        metricEls.forEach((el) => {
+          el.textContent = (state === 'empty' || state === 'failed') ? 'Not Yet Evaluated' : el.getAttribute('data-metric');
+        });
+      }
+
+      runSelect.addEventListener('change', () => applyState(runSelect.value));
+
+      runBtn.addEventListener('click', () => {
+        runSelect.value = 'running';
+        applyState('running');
+        setTimeout(() => {
+          runSelect.value = 'completed';
+          applyState('completed');
+        }, 900);
+      });
+
+      document.querySelectorAll('.eval-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          drawerCaseId.textContent = row.getAttribute('data-case-id');
+          drawerTrace.textContent = row.getAttribute('data-trace');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

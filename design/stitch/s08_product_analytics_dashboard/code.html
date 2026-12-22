@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S08 Product Analytics Dashboard — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Prototype & Data-Source Disclosure Bar -->
+    <div class="bg-surface-subtle border-b border-outline-variant px-lg py-xs flex flex-wrap items-center justify-between gap-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · Synthetic historical data, proposed targets &amp; hypothetical projections · Not actual Uber business results</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S08</span>
+    </div>
+
+    <!-- Desktop Enterprise Shell -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- Left Navigation Sidebar -->
+      <aside aria-label="Enterprise Navigation" class="w-[248px] shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between p-md">
+        <div class="flex flex-col gap-lg">
+          <div class="flex items-center gap-sm px-xs">
+            <div class="w-xl h-xl rounded-sm bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">shield_with_heart</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Uber AI Resolve</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Analytics &amp; Governance</span>
+            </div>
+          </div>
+
+          <nav class="flex flex-col gap-micro" aria-label="Dashboard Modules">
+            <a href="../s06-support-operations-dashboard/SupportOperationsDashboard.html" class="w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">Support Operations</span>
+            </a>
+
+            <a href="../s08-product-analytics-dashboard/ProductAnalyticsDashboard.html" aria-current="page" class="w-full min-h-touch px-sm py-xs rounded-md bg-primary text-on-primary flex items-center gap-sm font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg">Product Analytics</span>
+            </a>
+
+            <a href="../s09-ai-evaluation-dashboard/AIEvaluationDashboard.html" class="w-full min-h-touch px-sm py-xs rounded-md text-secondary-text hover:bg-surface-subtle hover:text-on-surface flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">AI Evaluation</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+          <div class="px-xs flex flex-col gap-micro">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Vikram Rao</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Administrator · Governance</span>
+          </div>
+          <a href="../s01-welcome-demo-login/WelcomeDemoLogin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-on-surface font-label text-label-sm flex items-center justify-center gap-xs hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-sm">Switch Demo Role</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Analytics Workspace -->
+      <main class="flex-1 min-w-0 p-lg flex flex-col gap-lg">
+
+        <!-- Header & Date Range Selector -->
+        <header class="flex flex-wrap items-start justify-between gap-md">
+          <div class="flex flex-col gap-micro">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Product Analytics Dashboard</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Customer resolution outcomes, 7-day verification funnel, and hypothetical support unit economics.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <!-- Data Source Legend Pills -->
+            <span class="inline-flex items-center px-xs py-micro rounded-sm bg-surface border border-outline-variant font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+            <span class="inline-flex items-center px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">Live Demo Activity</span>
+            <span class="inline-flex items-center px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Proposed Target</span>
+
+            <select id="date-range-select" aria-label="Select analytics date range" class="min-h-touch px-sm py-xs rounded-md border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="30d" selected>Last 30 Days (Synthetic)</option>
+              <option value="7d">Last 7 Days (Provisional Window)</option>
+              <option value="90d">Last 90 Days (Synthetic)</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- Primary North Star Metric + 7-Day Verification Separation -->
+        <section aria-labelledby="north-star-heading" class="grid grid-cols-12 gap-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-8 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <div class="flex flex-wrap items-start justify-between gap-sm">
+              <div class="flex flex-col gap-micro">
+                <div class="flex items-center gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-ai-accent">NORTH STAR METRIC</span>
+                  <span class="inline-flex items-center px-xs py-micro rounded-sm bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Synthetic Historical</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <h2 id="north-star-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verified AI Resolution Rate</h2>
+                  <button type="button" id="ns-tooltip-btn" aria-expanded="false" aria-controls="ns-definition-box" class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-outline-variant text-secondary-text hover:text-on-surface hover:border-primary" title="View metric definition">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-md">
+                <div class="flex flex-col items-end">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Proposed Target</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">72.0%</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Historical Trend</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">+6.4 pp</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="ns-definition-box" hidden class="rounded-md bg-surface-subtle border border-outline-variant p-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"><strong>Definition:</strong> Percentage of AI-triaged eligible cases resolved without human intervention and remaining reopen-free after the mandatory 7-day independent verification window.</p>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-between gap-md border-t border-outline-variant pt-sm">
+              <div class="flex items-baseline gap-sm">
+                <span id="ns-value" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">64.2%</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Current illustrative value</span>
+              </div>
+
+              <!-- Separate Provisional vs Independently Verified Breakdown -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <div class="rounded-md bg-warning-container px-sm py-xs flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container tabular-nums">168 Provisional (&lt; 7 days)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">Awaiting 7-day holdout</span>
+                </div>
+                <div class="rounded-md bg-success-container px-sm py-xs flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums">796 Independently Verified (≥ 7 days)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container">Live demo + synthetic cohort</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Demonstration Activity Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col justify-between gap-sm">
+            <div class="flex items-center justify-between gap-xs">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Live Demonstration Activity</h2>
+              <span class="inline-flex items-center px-xs py-micro rounded-sm bg-ai-container text-on-ai-container font-label text-label-sm">Demo Session</span>
+            </div>
+            <dl class="flex flex-col gap-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Active Demo Cases</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">8 cases (S06)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Provisional Resolutions</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">1 (#UAR-84920)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">7-Day Verified Count</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">0 (Session &lt; 7d)</dd>
+              </div>
+            </dl>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text border-t border-outline-variant pt-xs">Newly resolved demo cases remain provisional until the 7-day verification window completes.</p>
+          </article>
+        </section>
+
+        <!-- Supporting KPIs (6 cards) -->
+        <section aria-label="Supporting Key Performance Indicators" class="grid grid-cols-6 gap-md">
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Resolution Accuracy</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">96.4%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Customer Satisfaction</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.6 / 5</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Median Resolution Time</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">1m 48s</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Escalation Rate</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">18.5%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Repeat Complaint Rate</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3.2%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-micro">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Cost per Resolution</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-ai-accent tabular-nums">₹14.20</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Hypothetical Model</span>
+          </article>
+        </section>
+
+        <!-- Visualizations Row 1: Resolution Funnel + Verified AI Resolution Rate Trend -->
+        <section aria-label="Resolution Funnel and Trend" class="grid grid-cols-12 gap-md">
+
+          <!-- 1. Resolution Funnel -->
+          <article class="col-span-6 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-xs">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resolution Funnel</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Submitted → Verified → Resolved → Independently Verified (7d)</span>
+              </div>
+              <span class="px-xs py-micro rounded-sm bg-surface-subtle font-label text-label-sm text-secondary-text">Synthetic Historical</span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between text-body-sm">
+                  <span class="font-label text-label-sm text-on-surface">1. Submitted</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums">1,240 (100%)</span>
+                </div>
+                <div class="w-full h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-primary rounded-sm" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between text-body-sm">
+                  <span class="font-label text-label-sm text-on-surface">2. Backend Verified</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums">1,088 (87.7%)</span>
+                </div>
+                <div class="w-full h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-ai-accent rounded-sm" style="width: 87.7%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between text-body-sm">
+                  <span class="font-label text-label-sm text-on-surface">3. Resolved (Includes 168 Provisional)</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums">964 (77.7%)</span>
+                </div>
+                <div class="w-full h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-warning rounded-sm" style="width: 77.7%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between text-body-sm">
+                  <span class="font-label text-label-sm text-on-surface">4. Independently Verified (≥ 7 Days)</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">796 (64.2%)</span>
+                </div>
+                <div class="w-full h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-success rounded-sm" style="width: 64.2%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Verified AI Resolution Rate Trend -->
+          <article class="col-span-6 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-xs">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Verified AI Resolution Rate Trend</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">8-week synthetic progression vs 72.0% proposed target</span>
+              </div>
+              <span class="px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Target: 72.0%</span>
+            </div>
+
+            <!-- Restrained SVG Line Chart -->
+            <div class="w-full">
+              <svg viewBox="0 0 520 150" class="w-full h-[150px]" role="img" aria-label="Verified AI Resolution Rate Trend from 54 percent in Week 1 to 64.2 percent in Week 8 against a 72 percent target">
+                <line x1="36" y1="20" x2="500" y2="20" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="36" y1="42" x2="500" y2="42" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <line x1="36" y1="80" x2="500" y2="80" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="36" y1="120" x2="500" y2="120" stroke="#E2E2E2" stroke-width="1"></line>
+
+                <text x="4" y="45" fill="#B45309" font-size="10" font-family="Inter, sans-serif">72%</text>
+                <text x="4" y="83" fill="#545454" font-size="10" font-family="Inter, sans-serif">60%</text>
+                <text x="4" y="123" fill="#545454" font-size="10" font-family="Inter, sans-serif">48%</text>
+
+                <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="50,100 114,92 178,86 242,81 306,77 370,73 434,69 492,66"></polyline>
+                <circle cx="50" cy="100" r="3.5" fill="#2563EB"></circle>
+                <circle cx="178" cy="86" r="3.5" fill="#2563EB"></circle>
+                <circle cx="306" cy="77" r="3.5" fill="#2563EB"></circle>
+                <circle cx="492" cy="66" r="4" fill="#000000"></circle>
+
+                <text x="44" y="140" fill="#545454" font-size="10" font-family="Inter, sans-serif">W1</text>
+                <text x="172" y="140" fill="#545454" font-size="10" font-family="Inter, sans-serif">W3</text>
+                <text x="300" y="140" fill="#545454" font-size="10" font-family="Inter, sans-serif">W5</text>
+                <text x="480" y="140" fill="#000000" font-size="10" font-weight="600" font-family="Inter, sans-serif">W8</text>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Visualizations Row 2: Category Breakdown, Automated vs Human, Operational Trends -->
+        <section aria-label="Operational Breakdowns" class="grid grid-cols-12 gap-md">
+
+          <!-- 3. Complaint Category Breakdown -->
+          <article class="col-span-4 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Complaint Category Breakdown</h2>
+            <div class="flex flex-col gap-sm pt-xs">
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Duplicate Payments (UPI)</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">68% (843)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-primary" style="width: 68%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <div class="flex justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Cancellation Fees</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">32% (397)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full bg-ai-accent" style="width: 32%"></div>
+                </div>
+              </div>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text pt-xs border-t border-outline-variant">Synthetic Indian metro cohort</span>
+          </article>
+
+          <!-- 4. Automated vs Human-Assisted Resolutions -->
+          <article class="col-span-4 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Automated vs Human-Assisted</h2>
+            <div class="w-full h-4 rounded-sm bg-surface-subtle overflow-hidden flex mt-xs">
+              <div class="h-full bg-ai-accent" style="width: 64.2%" title="AI-Verified Autonomous: 64.2%"></div>
+              <div class="h-full bg-outline" style="width: 35.8%" title="Human-Assisted: 35.8%"></div>
+            </div>
+            <dl class="flex flex-col gap-xs pt-xs">
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface flex items-center gap-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-ai-accent inline-block" aria-hidden="true"></span>
+                  AI-Verified Autonomous
+                </dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">64.2% (796)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface flex items-center gap-xs">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-outline inline-block" aria-hidden="true"></span>
+                  Human-Assisted / Safety
+                </dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">35.8% (444)</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- 5. Operational Performance Trends -->
+          <article class="col-span-4 bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Operational Performance Trends</h2>
+            <dl class="flex flex-col gap-sm pt-xs">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Median Handle Time</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">4m 12s → 1m 48s</dd>
+              </div>
+              <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Escalation Rate</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">26.0% → 18.5%</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Safety Ack SLA (&lt; 5m)</dt>
+                <dd data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">99.1% (Simulated)</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <!-- Hypothetical Financial Impact Section -->
+        <section aria-labelledby="financial-impact-heading" class="bg-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <div class="flex flex-col">
+              <h2 id="financial-impact-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hypothetical Financial Impact Model</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Illustrative unit-economics projection based on synthetic case volume — not actual Uber business results.</p>
+            </div>
+            <span class="px-xs py-micro rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Hypothetical Projection</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-md">
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Estimated Support Cost Savings</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹4,82,000 / mo</span>
+            </div>
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">AI Processing Costs</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹38,400 / mo</span>
+            </div>
+            <div class="rounded-md bg-surface-subtle p-sm flex flex-col gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Human Support Costs</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹1,94,000 / mo</span>
+            </div>
+            <div class="rounded-md bg-success-container p-sm flex flex-col gap-micro">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container">Estimated Net Savings</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">₹2,49,600 / mo</span>
+            </div>
+          </div>
+
+          <details class="rounded-md border border-outline-variant p-sm bg-surface">
+            <summary class="cursor-pointer font-label text-label-sm text-on-surface">Calculation Assumptions (Illustrative Only)</summary>
+            <ul class="mt-xs flex flex-col gap-micro font-body text-body-sm text-secondary-text">
+              <li>• Synthetic monthly volume: 1,240 eligible duplicate-payment and cancellation-fee tickets.</li>
+              <li>• Assumed human-only blended handling cost: ₹185 per ticket; AI-verified resolution cost: ₹14.20 per ticket (inference + ledger check).</li>
+              <li>• Excludes fixed engineering, compliance, and platform amortization costs.</li>
+            </ul>
+          </details>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tooltipBtn = document.getElementById('ns-tooltip-btn');
+      const defBox = document.getElementById('ns-definition-box');
+      const dateSelect = document.getElementById('date-range-select');
+      const nsValue = document.getElementById('ns-value');
+
+      tooltipBtn.addEventListener('click', () => {
+        const isHidden = defBox.hidden;
+        defBox.hidden = !isHidden;
+        tooltipBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      const rangeValues = {
+        '7d': '61.8%',
+        '30d': '64.2%',
+        '90d': '59.4%'
+      };
+
+      dateSelect.addEventListener('change', () => {
+        nsValue.textContent = rangeValues[dateSelect.value] || '64.2%';
+      });
+    })();
+  </script>
+
+
+</body></html>

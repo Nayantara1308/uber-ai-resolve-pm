@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S03 Trip Details and Payments — Uber AI Resolve</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'background': '#F5F5F5',
+        'on-background': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-subtle': '#F1F1F1',
+        'on-surface-subtle': '#1B1B1B',
+        'secondary-text': '#545454',
+        'outline': '#C6C6C6',
+        'outline-variant': '#E2E2E2',
+        'ai-accent': '#2563EB',
+        'on-ai-accent': '#FFFFFF',
+        'ai-container': '#EEF0FF',
+        'on-ai-container': '#00174B',
+        'success': '#16803C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5EC',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'critical': '#DC2626',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '40px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] bg-background flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-[440px] min-h-[884px] bg-background flex flex-col relative pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Subtle Independent Prototype Disclosure -->
+      <div class="bg-surface-subtle border-b border-outline-variant px-md py-micro flex items-center justify-between gap-xs">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Independent portfolio prototype · Synthetic data</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">S03</span>
+      </div>
+
+      <!-- Contextual Header -->
+      <header class="bg-surface border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm sticky top-0 z-20 shadow-sm">
+        <div class="flex items-center gap-sm">
+          <a href="../s02-rider-dashboard/RiderDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Rider Dashboard" class="inline-flex items-center justify-center w-touch h-touch rounded-md bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Trip Details &amp; Payments</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">TRIP-BLR-9042 · Uber Go</span>
+          </div>
+        </div>
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-critical-container text-on-critical-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+          <span data-design-text-token="label-sm">Overcharged</span>
+        </span>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-md py-md flex flex-col gap-md">
+
+        <!-- Compact Illustrative Route Map & Pickup/Destination -->
+        <section aria-labelledby="route-heading">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex flex-col">
+            <!-- Compact Illustrative SVG Route Map -->
+            <div class="bg-surface-subtle border-b border-outline-variant p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span id="route-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Route summary · Bengaluru</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">8.4 km · 28 min</span>
+              </div>
+              <svg viewBox="0 0 360 96" class="w-full h-[96px] rounded-sm bg-surface border border-outline-variant" role="img" aria-label="Illustrative route from Koramangala 4th Block to Indiranagar 100ft Rd">
+                <!-- Subtle street grid -->
+                <line x1="0" y1="32" x2="360" y2="32" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="0" y1="64" x2="360" y2="64" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="90" y1="0" x2="90" y2="96" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="180" y1="0" x2="180" y2="96" stroke="#E2E2E2" stroke-width="1"></line>
+                <line x1="270" y1="0" x2="270" y2="96" stroke="#E2E2E2" stroke-width="1"></line>
+                <!-- Route path -->
+                <path d="M 44 68 C 110 68, 130 34, 196 34 C 244 34, 272 28, 316 28" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"></path>
+                <!-- Pickup dot -->
+                <circle cx="44" cy="68" r="6" fill="#000000"></circle>
+                <circle cx="44" cy="68" r="2.5" fill="#FFFFFF"></circle>
+                <!-- Destination square -->
+                <rect x="310" y="22" width="12" height="12" rx="2" fill="#2563EB"></rect>
+                <text x="44" y="86" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#545454">Koramangala</text>
+                <text x="260" y="16" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#545454">Indiranagar</text>
+              </svg>
+            </div>
+
+            <!-- Pickup, Destination & Ride Details -->
+            <div class="p-md flex flex-col gap-sm">
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-surface mt-micro" aria-hidden="true">radio_button_checked</span>
+                <div class="flex-1 flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Pickup · 09:14 AM IST</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Koramangala 4th Block, Bengaluru</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-ai-accent mt-micro" aria-hidden="true">location_on</span>
+                <div class="flex-1 flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Destination · 09:42 AM IST</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Indiranagar 100ft Rd, Bengaluru</span>
+                </div>
+              </div>
+              <div class="pt-xs border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Driver: Rajesh K. · KA-03-MZ-4812</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">22 Dec 2026</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Fare Breakdown -->
+        <section aria-labelledby="fare-heading">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-sm">
+            <header class="flex items-center justify-between">
+              <h2 id="fare-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fare breakdown</h2>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹342</span>
+            </header>
+            <div class="flex flex-col gap-xs text-body-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Base fare (Uber Go)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹75</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Distance (8.4 km)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹215</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Ride time (28 min)</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹36</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">GST &amp; platform fee</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹16</span>
+              </div>
+            </div>
+            <div class="pt-xs border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Original trip fare</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">₹342</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Payment Timeline (Settled vs Pending) -->
+        <section aria-labelledby="timeline-heading">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface text-on-surface rounded-lg border border-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-micro">
+                <h2 id="timeline-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payment timeline</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Two settled UPI transactions recorded against one trip</p>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Total collected</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-critical tabular-nums">₹684</span>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-sm">
+              <!-- Transaction 1: Settled -->
+              <div class="flex items-start justify-between gap-sm p-sm rounded-md bg-surface-subtle border border-outline-variant">
+                <div class="flex flex-col gap-micro">
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">UPI Debit #1</span>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Settled</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">09:42 AM · UPI Ref 635710928411</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹342</span>
+              </div>
+
+              <!-- Transaction 2: Settled (Duplicate) -->
+              <div class="flex items-start justify-between gap-sm p-sm rounded-md bg-surface-subtle border border-outline-variant">
+                <div class="flex flex-col gap-micro">
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">UPI Debit #2</span>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-micro px-xs py-micro rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Settled</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">09:43 AM · UPI Ref 635710941022</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹342</span>
+              </div>
+            </div>
+
+            <footer class="pt-xs border-t border-outline-variant flex flex-col gap-xs">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text text-pretty">Any proposed refund will appear separately after backend verification in AI Support.</p>
+              <a href="../s04-ai-support-conversation/AISupportConversation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface-subtle">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report_problem</span>
+                <span data-design-text-token="label-lg">Report a payment issue</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+
+      </main>
+
+      <!-- Bottom Navigation Bar (Home, Trips, Support) -->
+      <nav aria-label="Primary navigation" class="fixed bottom-0 w-full max-w-[440px] bg-surface border-t border-outline-variant px-md py-xs grid grid-cols-3 gap-xs z-30 shadow-sm">
+        <a href="../s02-rider-dashboard/RiderDashboard.html" class="min-h-touch flex flex-col items-center justify-center gap-micro rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="TripDetailsAndPayments.html" aria-current="page" class="min-h-touch flex flex-col items-center justify-center gap-micro rounded-sm text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">commute</span>
+          <span data-design-text-token="label-sm">Trips</span>
+        </a>
+        <a href="../s04-ai-support-conversation/AISupportConversation.html" class="min-h-touch flex flex-col items-center justify-center gap-micro rounded-sm text-secondary-text hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">support_agent</span>
+          <span data-design-text-token="label-sm">Support</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+
+</body></html>
