@@ -144,9 +144,24 @@ def decide(c,text,reading):
     return "refer",""
 
 
-def respond(w,c,text):
+def respond(w,c,text,*,report=False):
     reading,meta=infer(w,text,c["category"])
-    return compose(c,text,reading,meta)
+    if not report:
+        return compose(c,text,reading,meta)
+    # A new report has no seeded intent. Classification is a topic only.
+    topic=reading.intent if reading else "ambiguous"
+    choice,body=compose({**c,"category":topic},text,reading,meta)
+    if choice=="safety_route":
+        topic="safety"
+    elif not reading or not c["trips"]["payments"] or topic=="missing":
+        choice,body["reply"]="refer",""
+    elif choice=="offer":
+        # Do not propose an adjustment from a model guess on generic text.
+        cue=r"duplicat|twice|double|two (?:charges|payments|debits)|charged again" if topic=="duplicate" else r"cancel"
+        if not re.search(cue,text,re.I):
+            choice,body["reply"]="clarify","Was this a duplicate payment or a cancellation fee?"
+    body["topic"]=topic
+    return choice,body
 
 
 def compose(c,text,reading,meta):

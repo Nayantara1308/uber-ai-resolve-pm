@@ -1,6 +1,34 @@
-# Private demonstration deployment checklist
+# Release record and handover
 
-**Pending approval.** No commit, push, public URL or deployment was created in M5. Use only the approved private repository and the dedicated demo project. No payment method, trial, paid add-on, purchased domain or external data is required by this plan. Stop if any provider requests an upgrade.
+**Approved for a synthetic portfolio demonstration only.** Independent of Uber. No real payments, safety dispatch or customer records. Additional spend is capped at ₹0.
+
+| Milestone | Delivered evidence |
+| --- | --- |
+| M1 · Feasibility | [Technology and free-tier decisions](decision-log.md) |
+| M2 · Experience | [Nine approved Stitch screens and design system](../design/stitch/) |
+| M3 · Data | [Reproducible reference data and frozen evaluation cases](datasets.md) |
+| M4 · Implementation | [Five modules, isolated visitors and deterministic financial controls](core-implementation.md) |
+| M5 · Validation | [Independent v2 results](m5-validation.md) and separate v3 development probes |
+| M6 · Hosting | Both production targets reached READY on 22 December 2026 via the Vercel CLI. The recorded source was `96d2755` on `feature/product-foundation` with local changes flagged. |
+
+### Independent intake release · 23 December 2026
+
+The project owner applied [rider intake](../supabase/migrations/20261223000100_rider_intake.sql) through SQL Editor on `uber-ai-resolve-pm` and verified browser access false and backend access true for both functions. **Do not execute the file again.** SQL Editor application and migration tracking are separate. On a verified link, compare `supabase migration list --remote` with the three local versions. Only if the intake version is missing, use [history-only repair](https://supabase.com/docs/guides/deployment/database-migrations) with `supabase migration repair 20261223000100 --status applied --remote` and check the list again. Never replay or revert earlier versions to resolve naming differences.
+
+The release adds original complaints on owned trips alongside the eight scenarios. The local extension passed eight offline Python checks, TypeScript validation and a disposable database workflow covering replay, scope, financial integrity and safety. No new independent AI score is claimed.
+
+| Existing Vercel Hobby project | Root | Production alias |
+| --- | --- | --- |
+| uber-ai-resolve-api | `backend/` · FastAPI | [Backend](https://uber-ai-resolve-api.vercel.app) |
+| uber-ai-resolve | `frontend/` · Next.js | [Rider and dashboards](https://uber-ai-resolve.vercel.app) |
+
+Keep manual deployments. GitHub automatic integration is deferred. From the approved clean revision on `main`, verify each directory's existing project link. Run `vercel deploy --prod` inside the backend first and await READY before deploying the frontend the same way. Retain existing production variables. The Next.js server route forwards same-origin requests and session cookies to the backend. Keep deployment IDs and Git revision together in the release report.
+
+For this release, submit **one** original fictional issue, retrieve its reference after refresh, check AI or fallback attribution, and verify assigned review and administrator counters in the same workspace. Do not retry a submission to verify persistence. Production availability and a successful single interaction do not establish general model quality.
+
+## Historical M5 preflight
+
+The following checklist records earlier planning and testing. It does not indicate pending deployment approval or require rerunning M5 for the intake release. The runtime API route supersedes the earlier build-time rewrite.
 
 ## Local preflight
 

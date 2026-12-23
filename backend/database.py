@@ -131,7 +131,7 @@ def aggregate(rows):
 
 
 def stats(w):
-    live = call(f"/rest/v1/audit_logs?workspace_id=eq.{w}&select=action&action=in.(confirm,message,safety,rate,human)")
+    live = call(f"/rest/v1/audit_logs?workspace_id=eq.{w}&select=action&action=in.(case_created,confirm,message,safety,rate,human)")
     periods=history()
     return dict(periods["30"],periods=periods,live=Counter(x["action"] for x in live))
 
@@ -175,7 +175,8 @@ def snapshot(w,token,a,visible=None):
             raise HTTPException(403)
         t = c["trips"]
         t["payments"].sort(key=lambda p:p["initiated_at"])
-        result["trips"].append(t)
+        if not any(trip["trip_ref"]==t["trip_ref"] for trip in result["trips"]):
+            result["trips"].append(t)
         msgs = sorted(c["messages"],key=lambda m:m["created_at"])
         ticket = dict(ref=c["case_ref"],category=c["category"],opened=c["opened_at"],revision=c["revision"],
                       trip=t["trip_ref"],status=c["status"],rider=c["profiles"]["display_name"],

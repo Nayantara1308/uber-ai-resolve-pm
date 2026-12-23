@@ -58,6 +58,7 @@ export type Stats = {
   categories: Record<string, number>;
 };
 export type Space = {
+  reported?: string;
   benchmark?: {
     name: string;
     model: string;

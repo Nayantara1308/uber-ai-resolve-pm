@@ -1,5 +1,9 @@
 # Uber AI Resolve | Decision log
 
+## Release addendum · 23 December 2026
+
+M6 retains manual Vercel Hobby deployments from separate linked directories. Automatic GitHub deployment is deferred. The owner approved independent rider complaints on existing synthetic trips alongside the eight fixtures, with the same evidence, consent, quota and safety controls. The [release record](deployment.md) supersedes earlier hosting assumptions. DEC-001 through DEC-015 remain historical decisions.
+
 This log records approved product, business and architecture decisions. Preserve earlier entries when a later decision supersedes them. The entries below define project constraints. They do not certify service availability, pricing or completed implementation.
 
 ## DEC-001 — MVP scope and implementation strategy

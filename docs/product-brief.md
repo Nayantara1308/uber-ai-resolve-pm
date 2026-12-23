@@ -1,5 +1,7 @@
 # UBER AI RESOLVE
 
+**Delivery update.** The [hosted synthetic demonstration](https://uber-ai-resolve.vercel.app) covers five modules. The [intake release](deployment.md) adds independent trip complaints alongside guided cases. The original discovery assumptions and proposed targets follow.
+
 [Approved decisions](decision-log.md) · [PRD v1.2](prd.md)
 
 **AI-Powered Customer Support and Dispute Resolution**

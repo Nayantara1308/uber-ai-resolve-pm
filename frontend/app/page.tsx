@@ -58,6 +58,7 @@ export default function App() {
         return true;
       }
       set(result);
+      if (op === "report" && result.reported) go(4, result.reported);
       if (op === "enter" || op === "reset") go(result.role === "rider" ? 2 : 6);
       return true;
     } catch (e) {

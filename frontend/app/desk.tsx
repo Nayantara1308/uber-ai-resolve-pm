@@ -180,6 +180,7 @@ function Analytics({ s: source }: { s: Stats }) {
           <h2>Live Demonstration Activity</h2>
           {source.live && (
             <>
+              <Row label="New rider cases">{source.live.case_created || 0}</Row>
               <Row label="Rider messages">
                 {(source.live.message || 0) +
                   (source.live.safety || 0) +

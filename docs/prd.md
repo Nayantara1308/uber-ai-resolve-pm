@@ -1,5 +1,7 @@
 # Uber AI Resolve | Product Requirements Document
 
+**Release addendum.** Alongside the guided cases, authenticated riders can submit original issues for owned trips, track independent references and receive support. Retries reuse the submission key. Assigned escalations enter operations. Live case counts exclude guided fixtures and follow-up messages. See [implementation](core-implementation.md) and [release record](deployment.md). The numbered v1.2 baseline follows.
+
 ## 1. Document Information
 
 | Field | Value |

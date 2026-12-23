@@ -1,5 +1,30 @@
 # M4 implementation record
 
+## Independent rider reports · release extension, 23 December 2026
+
+Rider Home → **Report a new issue** → select an owned trip → submit fictional text.
+The submitted case opens in AI Support. Use **View case status** for tracking and
+feedback or **All cases** to reopen it. The original eight guided cases remain.
+Switch to Support Agent for assigned escalations or Administrator → Product
+Analytics → Live Demonstration Activity for the workspace's **New rider cases**
+count. Refresh to see later changes. Historical metrics and the frozen evaluation
+are unchanged.
+
+The server derives the workspace and actor. The service-only `report_issue`
+operation stores the case, first message and creation audit in one transaction.
+An unchanged retry uses the same request UUID and returns the original reference.
+A fresh form is a separate submission. If processing was interrupted after intake,
+reopen the case and resume the saved turn. `assess_report` checks the revision and
+uses the existing decision workflow. A new case never creates new payment evidence
+or a new refund entitlement.
+
+The project owner applied `supabase/migrations/20261223000100_rider_intake.sql`
+in the hosted SQL Editor and confirmed backend-only access. [Release record](deployment.md).
+Local checks
+use `python -B tests/test_rider_intake.py` with mocked provider and database calls,
+and `tests/rider_intake.sql` on a disposable database with all migrations and the
+M3 seed. These checks provide no new model quality or hosted performance results.
+
 ## Pre-release development check · 22 December 2026
 
 Prompt v3 keeps a restricted word list while preserving more payment terms, danger cues and negation. It gives priority to safety in mixed messages and distinguishes incomplete records from unclear intent. No changes to authorisation, escalation gates or refund logic.

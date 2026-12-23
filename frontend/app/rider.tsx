@@ -113,7 +113,9 @@ export default function Rider({
   selected,
   screen,
 }: View & { screen: number }) {
-  const [draft, write] = useState(""),
+  const [report, setReport] = useState(""),
+    [trip, setTrip] = useState(""),
+    [draft, write] = useState(""),
     [rating, rate] = useState(0),
     [all, expand] = useState(false);
   const c =
@@ -182,6 +184,49 @@ export default function Rider({
               <Icon name="support_agent" />
               Get AI Support
             </button>
+            {!data.preview && !report && (
+              <button className="secondary" disabled={busy || !data.trips.length}
+                onClick={() => setReport(crypto.randomUUID())}>
+                Report a new issue
+              </button>
+            )}
+            {report && (
+              <form className="stack gap-3" onSubmit={async (event) => {
+                event.preventDefault();
+                if (trip && draft.trim() && !busy)
+                  await act("report", { trip, text: draft, request_id: report });
+              }}>
+                <h2>Report a new issue</h2>
+                <label className="stack gap-1">
+                  Select your trip
+                  <select required disabled={busy} value={trip}
+                    className="w-full min-w-0 rounded-xl border border-line p-3"
+                    onChange={(e) => { setTrip(e.target.value); setReport(crypto.randomUUID()); }}>
+                    <option value="">Choose a trip</option>
+                    {data.trips.map((item) => (
+                      <option key={item.trip_ref} value={item.trip_ref}>
+                        {item.destination} · {when(item.trip_at)} · {item.trip_ref}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="stack gap-1">
+                  What happened?
+                  <textarea className="rounded-xl border border-line p-3" required
+                    rows={4} maxLength={800} disabled={busy} value={draft}
+                    onChange={(e) => { write(e.target.value); setReport(crypto.randomUUID()); }}
+                    placeholder="Describe the issue in your own words" />
+                </label>
+                <small>Use fictional details only. Never share payment credentials. Safety review is simulated.</small>
+                <button className="action" disabled={busy || !trip || !draft.trim()}>
+                  Submit issue
+                </button>
+                <button type="button" disabled={busy}
+                  onClick={() => { setReport(""); setTrip(""); write(""); }}>
+                  Cancel
+                </button>
+              </form>
+            )}
           </section>
           <section className="stack gap-3">
             <div className="line">
@@ -378,7 +423,7 @@ export default function Rider({
       <main tabIndex={-1} className="stack p-4">
         <button
           className="card gap-1 text-left"
-          onClick={() => go(3, t.trip_ref)}
+          onClick={() => go(3, c.ref)}
         >
           {route(t)}
           <small>

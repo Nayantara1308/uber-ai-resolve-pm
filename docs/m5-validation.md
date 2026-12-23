@@ -1,5 +1,7 @@
 # M5 · Validation record
 
+**Historical evidence.** The later [M6 approval](deployment.md) covers a labelled synthetic demonstration only. The [five development probes](core-implementation.md) do not replace the original independent results below.
+
 ## Method and changes
 
 The reported 503 has no trace tying it to a particular cause. Connection resets and reservation timeouts occurred during development. They make network instability plausible. They do not establish the cause of the user's incident. Browser checks intentionally inject a single 503 to test recovery. That injected response is excluded from response timings.

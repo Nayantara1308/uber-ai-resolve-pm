@@ -26,11 +26,13 @@ COOKIE = "resolve_session"
 
 class Command(BaseModel):
     model_config = ConfigDict(extra="forbid",strict=True)
-    op: Literal["enter","end","reset","refresh","message","human","confirm","decline","rate",
+    op: Literal["enter","end","reset","refresh","report","message","human","confirm","decline","rate",
                 "acknowledge","note","recommend","disposition"]
     role: Literal["rider","support_agent","administrator"] = "rider"
     ref: str = Field(default="",pattern=r"^UAR-[0-9]{5}$")
     text: str = Field(default="",max_length=800)
+    trip: str = Field(default="",max_length=100)
+    request_id: str = Field(default="",max_length=36)
     note: str = Field(default="",max_length=500)
     rating: int = Field(default=0,ge=1,le=5)
     offer: str = Field(default="",max_length=36)
@@ -43,6 +45,23 @@ async def invalid(request,exc):
 
 
 def action(cmd,w,a):
+    if cmd.op=="report":
+        if a["role"]!="rider":
+            raise HTTPException(403)
+        text=clean(cmd.text)
+        if not text or not cmd.trip.strip() or cmd.ref:
+            raise HTTPException(422)
+        try:
+            key=str(UUID(cmd.request_id))
+        except ValueError:
+            raise HTTPException(422) from None
+        route="safety" if SAFETY.search(text) else "human" if INJECTION.search(text) else "message"
+        ticket=rpc("report_issue",p_subject=w,p_actor=a["id"],p_trip=cmd.trip,
+                   p_request=key,p_text=text,p_route=route)
+        if ticket["created"] and route=="message":
+            # Reuse the saved, unscreened turn. A replay only retrieves the case.
+            action(Command(op="message",ref=ticket["ref"],text=text),w,a)
+        return ticket["ref"]
     if not cmd.ref:
         raise HTTPException(422)
     if cmd.op=="confirm":
@@ -54,7 +73,7 @@ def action(cmd,w,a):
         return
     rows=call(f"/rest/v1/support_cases?workspace_id=eq.{w}&case_ref=eq.{cmd.ref}"
               "&messages.order=created_at.desc&messages.limit=1&messages.sender_type=eq.rider"
-              "&select=revision,category,rider_id,status,safety_status,escalations(completed_at),messages(content),"
+              "&select=revision,category,issue_key,rider_id,status,safety_status,escalations(completed_at),messages(content),"
               "trips(status,fare_paise,matched_at,cancelled_at,cancelled_by,platform_fault_verified,"
               "payments(status,amount_paise,currency,charge_type))")
     if not rows:
@@ -96,11 +115,16 @@ def action(cmd,w,a):
             rev=step(op,dict(text="Please check this charge." if same and not urgent else text))
         if op!="message" or any(not e["completed_at"] for e in c["escalations"]):
             return
-        choice,body=respond(w,c,text)
+        report=c["issue_key"].startswith("report:")
+        choice,body=respond(w,c,text,report=True) if report else respond(w,c,text)
         if timings.get() is not None:
             timings.get()["inference"]=body.get("latency_ms",0)
         try:
-            step(choice,body,rev)
+            if report:
+                rpc("assess_report",p_subject=w,p_actor=a["id"],p_ref=cmd.ref,
+                    p_revision=rev,p_category=body.pop("topic"),p_op=choice,p_body=body)
+            else:
+                step(choice,body,rev)
         except HTTPException as exc:
             if choice!="offer" or exc.status_code!=409:
                 raise
@@ -181,12 +205,17 @@ def workspace(cmd:Command,request:Request,response:Response):
             raise HTTPException(401)
         # JWT-scoped reads can overlap. The service projection still requires the verified actor.
         visible=None
-        if cmd.op not in ("enter","reset") or cmd.role!="administrator":
+        if cmd.op!="report" and (cmd.op not in ("enter","reset") or cmd.role!="administrator"):
             visible=pool.submit(copy_context().run,visible_cases,token)
         actor=persona(token)
+        reported=None
         if cmd.op not in ("enter","reset","refresh"):
-            action(cmd,w,actor)
+            reported=action(cmd,w,actor)
         result=snapshot(w,token,actor,visible.result() if visible else None)
+        if reported:
+            if not any(c["ref"]==reported for c in result["cases"]):
+                raise HTTPException(409)
+            result["reported"]=reported
         profile["total"]=round((monotonic()-started)*1000)
         response.headers["Server-Timing"]=", ".join(f"{key};dur={value}" for key,value in profile.items())
         return result
